@@ -1,0 +1,6 @@
+{
+  // Static assets on Workers: free, commercial use allowed, no per-request billing for asset hits.
+  "name": "ringosec",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./out", "not_found_handling": "404-page" }
+}
