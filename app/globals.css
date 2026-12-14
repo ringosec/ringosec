@@ -99,3 +99,17 @@
   --color-brand-text: #E3A57C;
   --color-coat: #8E9196;
 }
+
+/* Ringo brand over the Interlace dark tokens: #121212 ground, brown accent lifted for text. */
+.dark {
+    --background: #121212;
+    --foreground: #ffffff;
+    --card: #171717;
+    --card-foreground: #ffffff;
+    --muted: #1c1c1c;
+    --muted-foreground: #b6b8bc;
+    --primary: #E3A57C;
+    --primary-foreground: #121212;
+    --border: rgb(255 255 255 / 0.1);
+    --ring: #E3A57C;
+}
