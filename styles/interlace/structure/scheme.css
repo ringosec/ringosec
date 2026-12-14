@@ -1,0 +1,11 @@
+@layer base {
+  :root,
+  [data-scheme='light'] {
+    color-scheme: light;
+  }
+
+  .dark,
+  [data-scheme='dark'] {
+    color-scheme: dark;
+  }
+}

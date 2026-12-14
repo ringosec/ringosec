@@ -1,0 +1,9 @@
+@layer base {
+  /* The focus indicator: a 3px outline, 2px outside the element, in the
+   * foreground. !important because components hide the outline in favour of
+   * a ring, and this mode's whole job is to override that. */
+  [data-contrast='more'] :focus-visible {
+    outline: 3px solid var(--foreground) !important;
+    outline-offset: 2px !important;
+  }
+}

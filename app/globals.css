@@ -1,0 +1,94 @@
+@import "tailwindcss";
+@import "../styles/interlace/base.css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+    --primary: var(--interlace-primary);
+    --primary-foreground: var(--interlace-primary-foreground);
+    --background: var(--interlace-background);
+    --foreground: var(--interlace-foreground);
+    --card: var(--interlace-card);
+    --card-foreground: var(--interlace-card-foreground);
+    --popover: var(--interlace-popover);
+    --popover-foreground: var(--interlace-popover-foreground);
+    --muted: var(--interlace-muted);
+    --muted-foreground: var(--interlace-muted-foreground);
+    --accent: var(--interlace-accent);
+    --accent-foreground: var(--interlace-accent-foreground);
+    --secondary: var(--interlace-secondary);
+    --secondary-foreground: var(--interlace-secondary-foreground);
+    --border: var(--interlace-border);
+    --input: var(--interlace-input);
+    --ring: var(--interlace-ring);
+    --destructive: var(--interlace-destructive);
+    --destructive-foreground: var(--interlace-destructive-foreground);
+    --radius: var(--interlace-radius);
+    --chart-1: var(--interlace-chart-1);
+    --chart-2: var(--interlace-chart-2);
+    --chart-3: var(--interlace-chart-3);
+    --chart-4: var(--interlace-chart-4);
+    --chart-5: var(--interlace-chart-5);
+}
+
+.dark {
+    --primary: var(--interlace-primary);
+    --primary-foreground: var(--interlace-primary-foreground);
+    --background: var(--interlace-background);
+    --foreground: var(--interlace-foreground);
+    --card: var(--interlace-card);
+    --card-foreground: var(--interlace-card-foreground);
+    --popover: var(--interlace-popover);
+    --popover-foreground: var(--interlace-popover-foreground);
+    --muted: var(--interlace-muted);
+    --muted-foreground: var(--interlace-muted-foreground);
+    --accent: var(--interlace-accent);
+    --accent-foreground: var(--interlace-accent-foreground);
+    --secondary: var(--interlace-secondary);
+    --secondary-foreground: var(--interlace-secondary-foreground);
+    --border: var(--interlace-border);
+    --input: var(--interlace-input);
+    --ring: var(--interlace-ring);
+    --destructive: var(--interlace-destructive);
+    --destructive-foreground: var(--interlace-destructive-foreground);
+    --radius: var(--interlace-radius);
+    --chart-1: var(--interlace-chart-1);
+    --chart-2: var(--interlace-chart-2);
+    --chart-3: var(--interlace-chart-3);
+    --chart-4: var(--interlace-chart-4);
+    --chart-5: var(--interlace-chart-5);
+}
+
+@theme inline {
+    --primary: var(--primary);
+    --primary-foreground: var(--primary-foreground);
+    --background: var(--background);
+    --foreground: var(--foreground);
+    --card: var(--card);
+    --card-foreground: var(--card-foreground);
+    --popover: var(--popover);
+    --popover-foreground: var(--popover-foreground);
+    --muted: var(--muted);
+    --muted-foreground: var(--muted-foreground);
+    --accent: var(--accent);
+    --accent-foreground: var(--accent-foreground);
+    --secondary: var(--secondary);
+    --secondary-foreground: var(--secondary-foreground);
+    --border: var(--border);
+    --input: var(--input);
+    --ring: var(--ring);
+    --destructive: var(--destructive);
+    --destructive-foreground: var(--destructive-foreground);
+    --radius-sm: calc(var(--radius) * 0.6);
+    --radius-md: calc(var(--radius) * 0.8);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) * 1.4);
+    --radius-2xl: calc(var(--radius) * 1.8);
+    --radius-3xl: calc(var(--radius) * 2.2);
+    --radius-4xl: calc(var(--radius) * 2.6);
+    --chart-1: var(--chart-1);
+    --chart-2: var(--chart-2);
+    --chart-3: var(--chart-3);
+    --chart-4: var(--chart-4);
+    --chart-5: var(--chart-5);
+}

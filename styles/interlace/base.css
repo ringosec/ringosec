@@ -1,0 +1,22 @@
+@layer interlace.bridge, interlace.brand, interlace.semantics;
+
+/* 1. Brand. ORDER IS LOAD-BEARING: every theme file follows the default
+ * (brand/interlace.css). `[data-theme='X']` and `.dark` tie at (0,1,0), so
+ * theme X's light block must come after Interlace's dark block for
+ * `[data-theme='X'].dark` to sit on a coherent stack. Adding a theme = one
+ * file here + its row in THEMES (src/lib/theme-tokens.ts). */
+@import "./brand/interlace.css";
+@import "./brand/harbor.css";
+
+/* 2. Semantics. */
+@import "./semantics.css";
+
+/* 3. Structure. */
+@import "./structure/type.css";
+@import "./structure/layout.css";
+@import "./structure/radius.css";
+@import "./structure/layer.css";
+@import "./structure/motion.css";
+@import "./structure/scheme.css";
+@import "./structure/focus.css";
+@import "./structure/reading.css";
