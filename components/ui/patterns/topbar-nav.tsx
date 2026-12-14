@@ -55,6 +55,7 @@ import { ChevronDownIcon } from "lucide-react";
 import * as React from "react";
 
 import { cn } from "@/lib/utils";
+import { TOPBAR_ROW_ITEM } from "@/components/ui/patterns/topbar-row-item";
 
 /** One entry of the row, already rendered by Topbar. */
 export type TopbarNavEntry =
@@ -78,13 +79,8 @@ export interface TopbarNavProps {
   className?: string;
 }
 
-/**
- * Every row item, link or trigger, is the same padded box, so the hover pill
- * and the focus ring both frame the words with room to spare and never touch
- * them. The ring sits 2px outside the box on the page colour.
- */
-export const TOPBAR_ROW_ITEM =
-  "relative inline-flex min-h-control items-center gap-2 rounded-md px-2 py-2 text-sm whitespace-nowrap text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background";
+/** Re-exported: it was public here before it moved. */
+export { TOPBAR_ROW_ITEM };
 
 const TRIGGER = cn(
   TOPBAR_ROW_ITEM,

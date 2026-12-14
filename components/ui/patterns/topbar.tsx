@@ -82,13 +82,8 @@ import * as React from "react";
 
 import { cn } from "@/lib/utils";
 import { TopbarMenu } from "@/components/ui/patterns/topbar-menu";
-import {
-  TopbarNav,
-  type TopbarNavEntry,
-} from "@/components/ui/patterns/topbar-nav";
-// ponytail: duplicated from topbar-nav.tsx; a plain string imported from a "use client" module is undefined in this server component.
-const TOPBAR_ROW_ITEM =
-  "relative inline-flex min-h-control items-center gap-2 rounded-md px-2 py-2 text-sm whitespace-nowrap text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background";
+import { TopbarNav, type TopbarNavEntry } from "@/components/ui/patterns/topbar-nav";
+import { TOPBAR_ROW_ITEM } from "@/components/ui/patterns/topbar-row-item";
 import { TopbarScrollEdge } from "@/components/ui/patterns/topbar-scroll-edge";
 
 export const MIN_VIEWPORT = 320 as const;
