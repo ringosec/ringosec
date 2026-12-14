@@ -16,9 +16,9 @@ def mark(x,y,size,bg=W,tiles=None):
     uid[0]+=1; t=tiles or ON[bg]
     r=''.join(f'<rect x="{a}" y="{b}" width="{w}" height="{h}" rx="5" fill="{c}"/>' for (a,b,w,h),c in zip(R,t))
     return f'<clipPath id="m{uid[0]}"><path d="{SE}"/></clipPath><g transform="translate({x},{y}) scale({size/160:.4f})"><g clip-path="url(#m{uid[0]})">{r}</g></g>'
-def lockup(x,y,size,bg):  # x,y = mark center; plain "ringo", one ink color
+def lockup(x,y,size,bg):  # x,y = mark center; plain "ringosec", one ink color
     fs=size*0.92
-    return mark(x,y,size,bg)+f'<text x="{x+size*0.62:.1f}" y="{y+fs*0.33:.1f}" font-size="{fs:.1f}" font-weight="800" letter-spacing="{-fs*0.03:.2f}" fill="{INK[bg]}">ringo</text>'
+    return mark(x,y,size,bg)+f'<text x="{x+size*0.62:.1f}" y="{y+fs*0.33:.1f}" font-size="{fs:.1f}" font-weight="800" letter-spacing="{-fs*0.03:.2f}" fill="{INK[bg]}">ringosec</text>'
 def h2(y,t,sub=''):
     return f'<text x="60" y="{y}" font-size="26" font-weight="700" fill="{K}">{t}</text>'+(f'<text x="60" y="{y+28}" font-size="16" fill="#666">{sub}</text>' if sub else '')
 def cap(x,y,t,c='#555',a='middle'): return f'<text x="{x}" y="{y}" font-size="15" fill="{c}" text-anchor="{a}">{t}</text>'
@@ -27,7 +27,7 @@ s=f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 {H}" font-family="
 s+=f'<text x="60" y="80" font-size="40" font-weight="800" fill="{K}">Ringo brand catalog</text>'+cap(60,112,'One mark, four colors. The gap between the squares is always the surface; no square takes the surface color.','#666','start')
 
 # 1. primary lockups on each surface
-y=170; s+=h2(y,'Logo: mark + ringo')
+y=170; s+=h2(y,'Logo: mark + ringosec')
 for i,bg in enumerate([W,K,B]):
     x=60+i*500; s+=f'<rect x="{x}" y="{y+30}" width="480" height="170" rx="16" fill="{bg}"'+(' stroke="#DDD"' if bg==W else '')+'/>'+lockup(x+150,y+115,70,bg)
     s+=cap(x+240,y+225,{W:'on white',K:'on black',CREAM:'on cream',B:'on brown'}[bg])
@@ -46,14 +46,14 @@ s+=f'<rect x="60" y="{y+30}" width="1480" height="520" rx="20" fill="{K}"/>'+loc
 s+=f'<text x="110" y="{y+260}" font-size="64" font-weight="800" letter-spacing="-1.5" fill="{W}">Keep the code you didn’t write</text>'
 s+=f'<text x="110" y="{y+335}" font-size="64" font-weight="800" letter-spacing="-1.5" fill="{W}">safe and current.</text>'
 s+=f'<text x="110" y="{y+395}" font-size="22" fill="#AAA">One grouped fix PR a week, only for what your code actually reaches.</text>'
-s+=f'<rect x="110" y="{y+435}" width="230" height="56" rx="12" fill="{B}"/><text x="225" y="{y+471}" font-size="20" font-weight="700" fill="{W}" text-anchor="middle">npx ringo scan</text>'
+s+=f'<rect x="110" y="{y+435}" width="230" height="56" rx="12" fill="{B}"/><text x="225" y="{y+471}" font-size="20" font-weight="700" fill="{W}" text-anchor="middle">npx ringosec scan</text>'
 s+=mark(1290,y+290,300,K)
 
 # 4. OG card (1200x630 shown at half size) + social
 y=1350; s+=h2(y,'Open Graph card (1200×630, shown at half size) and social avatars')
 s+=f'<rect x="60" y="{y+30}" width="600" height="315" rx="12" fill="{K}"/>'+mark(160,y+130,96,K)
 s+=f'<text x="100" y="{y+260}" font-size="34" font-weight="800" fill="{W}">Keep the code you didn’t</text><text x="100" y="{y+300}" font-size="34" font-weight="800" fill="{W}">write safe and current.</text>'
-s+=f'<text x="640" y="{y+325}" font-size="16" font-weight="700" fill="#AAA" text-anchor="end">ringo.security</text>'
+s+=f'<text x="640" y="{y+325}" font-size="16" font-weight="700" fill="#AAA" text-anchor="end">ringosec.com</text>'
 s+=f'<rect x="700" y="{y+30}" width="600" height="315" rx="12" fill="{W}" stroke="#DDD"/>'+lockup(830,y+187,90,W)
 s+=cap(360,y+375,'OG: dark')+cap(1000,y+375,'OG: light')
 for i,bg in enumerate([K,B]):
@@ -75,7 +75,7 @@ s+=f'<rect x="1350" y="{y+30}" width="180" height="180" rx="40" fill="{B}"/>'+ma
 y=2110; s+=h2(y,'One color (print, embroidery, partner logo walls)')
 for i,(bg,ink) in enumerate([(W,K),(K,W),(B,W),(CREAM,K)]):
     x=60+i*380; s+=f'<rect x="{x}" y="{y+30}" width="360" height="150" rx="16" fill="{bg}"'+(' stroke="#DDD"' if bg==W else '')+'/>'
-    s+=mark(x+90,y+105,60,bg,(ink,)*4)+f'<text x="{x+127}" y="{y+123}" font-size="55" font-weight="800" letter-spacing="-1.6" fill="{ink}">ringo</text>'
+    s+=mark(x+90,y+105,60,bg,(ink,)*4)+f'<text x="{x+127}" y="{y+123}" font-size="55" font-weight="800" letter-spacing="-1.6" fill="{ink}">ringosec</text>'
 
 # 7. clear space and minimum size
 y=2380; s+=h2(y,'Clear space and minimum size')

@@ -11,7 +11,7 @@ Colors: black `#121212`, brown `#A8552A`, gray `#8E9196`, white `#FFFFFF`.
 |---|---|
 | `mark.svg`, `mark-1024.png` | Original logo, light backgrounds: docs, README, slides |
 | `mark-black.svg` / `mark-white.svg` | One-color versions: print, stickers, partner pages, dark UI (white) |
-| `lockup.svg`, `lockup.png` | Mark + "ringo" wordmark, light backgrounds: site header, README banner |
+| `lockup.svg`, `lockup.png` | Mark + "ringosec" wordmark, light backgrounds: site header, README banner |
 | `lockup-black.svg` / `lockup-white.svg` | One-color lockups; white for dark backgrounds |
 | `favicon.svg`, `favicon-16/32/48.png` | Browser tab (`<link rel="icon" href="/favicon.svg">`, PNG fallbacks) |
 | `apple-touch-icon.png` (180) | iOS home screen |

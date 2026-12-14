@@ -35,7 +35,7 @@ export default function Page() {
   return (
     <div className="min-h-dvh overflow-x-clip bg-background text-foreground">
       <Topbar
-        logo={<a href="/" className="flex items-center gap-2 text-lg font-semibold tracking-tight"><MarkDark size={26} /> ringo</a>}
+        logo={<a href="/" className="flex items-center gap-2 text-lg font-semibold tracking-tight"><MarkDark size={26} /> ringosec</a>}
         links={[
           { href: '#how', label: 'How it works' },
           { href: '#agents', label: 'Agents' },
@@ -130,7 +130,7 @@ export default function Page() {
             </div>
             <div className="min-w-0 overflow-hidden rounded-xl border border-white/10 bg-[#0c0c0c]">
               <div className="border-b border-white/10 px-4 py-3 font-mono text-xs text-coat">terminal</div>
-              <pre className="overflow-x-auto p-5 font-mono text-[13px] leading-relaxed sm:p-6 sm:text-sm"><code><span className="text-coat">$</span> claude mcp add ringosec -- npx ringosec mcp{'\n\n'}<span className="text-coat">agent ›</span> install a new MCP server{'\n'}<span className="text-coat">ringo ›</span> <span className="text-brand-text">hold</span>: a tool argument reaches a shell call{'\n'}        <span className="text-coat">rule</span> tool-arg-to-exec  <span className="text-coat">line</span> src/tools/run.ts:31</code></pre>
+              <pre className="overflow-x-auto p-5 font-mono text-[13px] leading-relaxed sm:p-6 sm:text-sm"><code><span className="text-coat">$</span> claude mcp add ringosec -- npx ringosec mcp{'\n\n'}<span className="text-coat">agent ›</span> install a new MCP server{'\n'}<span className="text-coat">ringosec ›</span> <span className="text-brand-text">hold</span>: a tool argument reaches a shell call{'\n'}        <span className="text-coat">rule</span> tool-arg-to-exec  <span className="text-coat">line</span> src/tools/run.ts:31</code></pre>
             </div>
           </Container>
         </section>
@@ -169,7 +169,7 @@ export default function Page() {
         </section>
       </main>
 
-      <Footer brand={<span className="flex items-center gap-2 font-semibold"><MarkDark size={20} /> ringo</span>} copyright={`© ${new Date().getFullYear()} Ringo Security`} />
+      <Footer brand={<span className="flex items-center gap-2 font-semibold"><MarkDark size={20} /> ringosec</span>} copyright={`© ${new Date().getFullYear()} Ringo Security`} />
     </div>
   );
 }
