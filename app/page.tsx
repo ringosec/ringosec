@@ -62,7 +62,7 @@ export default function Page() {
               Ringo reads your dependencies, MCP servers and agent skills, keeps only what your code reaches, and sends one fix PR a week. The hours saved go back to your roadmap.
             </p>
             <div className="mt-10 flex w-full flex-col items-center justify-center gap-3 sm:w-auto sm:flex-row">
-              <CopyCommand command="npx ringo scan" />
+              <CopyCommand command="npx ringosec scan" />
               <a href="#pricing" className="inline-flex h-11 items-center gap-2 rounded-lg bg-foreground px-5 text-sm font-medium text-background transition-opacity hover:opacity-90">
                 Join the Team beta <ArrowRight className="size-4" aria-hidden />
               </a>
@@ -75,7 +75,7 @@ export default function Page() {
                 <span className="ml-3 truncate font-mono text-xs text-coat">~/your-repo · example run</span>
               </div>
               <div className="space-y-3 p-5 font-mono text-[13px] leading-relaxed sm:p-6 sm:text-sm">
-                <p><span className="text-coat">$</span> npx ringo scan</p>
+                <p><span className="text-coat">$</span> npx ringosec scan</p>
                 {scan.map((r) => (
                   <div key={r.t} className="flex items-baseline gap-3">
                     <Check className="size-4 shrink-0 translate-y-0.5 text-brand-text" aria-hidden />
@@ -130,7 +130,7 @@ export default function Page() {
             </div>
             <div className="min-w-0 overflow-hidden rounded-xl border border-white/10 bg-[#0c0c0c]">
               <div className="border-b border-white/10 px-4 py-3 font-mono text-xs text-coat">terminal</div>
-              <pre className="overflow-x-auto p-5 font-mono text-[13px] leading-relaxed sm:p-6 sm:text-sm"><code><span className="text-coat">$</span> claude mcp add ringo -- npx ringo mcp{'\n\n'}<span className="text-coat">agent ›</span> install a new MCP server{'\n'}<span className="text-coat">ringo ›</span> <span className="text-brand-text">hold</span>: a tool argument reaches a shell call{'\n'}        <span className="text-coat">rule</span> tool-arg-to-exec  <span className="text-coat">line</span> src/tools/run.ts:31</code></pre>
+              <pre className="overflow-x-auto p-5 font-mono text-[13px] leading-relaxed sm:p-6 sm:text-sm"><code><span className="text-coat">$</span> claude mcp add ringosec -- npx ringosec mcp{'\n\n'}<span className="text-coat">agent ›</span> install a new MCP server{'\n'}<span className="text-coat">ringo ›</span> <span className="text-brand-text">hold</span>: a tool argument reaches a shell call{'\n'}        <span className="text-coat">rule</span> tool-arg-to-exec  <span className="text-coat">line</span> src/tools/run.ts:31</code></pre>
             </div>
           </Container>
         </section>
@@ -164,7 +164,7 @@ export default function Page() {
           <Container size="wide" className="flex flex-col items-center text-center">
             <MarkDark size={64} />
             <h2 className="mt-8 max-w-2xl text-balance text-3xl font-semibold tracking-tight sm:text-5xl">Spend Monday on your roadmap, not on alerts.</h2>
-            <div className="mt-10"><CopyCommand command="npx ringo scan" /></div>
+            <div className="mt-10"><CopyCommand command="npx ringosec scan" /></div>
           </Container>
         </section>
       </main>
