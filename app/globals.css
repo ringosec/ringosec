@@ -92,3 +92,10 @@
     --chart-4: var(--chart-4);
     --chart-5: var(--chart-5);
 }
+
+/* Ringo brand colors (foundation brand kit). brand-text is the brown lifted to 7:1 on #121212 for small text. */
+@theme {
+  --color-brand: #A8552A;
+  --color-brand-text: #E3A57C;
+  --color-coat: #8E9196;
+}
