@@ -26,5 +26,6 @@
     "@types/react-dom": "^19.0.0",
     "tailwindcss": "^4.1.18",
     "typescript": "^5.9.3"
-  }
+  },
+  "license": "FSL-1.1-ALv2"
 }
