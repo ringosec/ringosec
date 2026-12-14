@@ -1,0 +1,9 @@
+{
+  "name": "ringosec",
+  "version": "0.0.0",
+  "description": "Reserved for Ringo Security (ringosec.com)",
+  "homepage": "https://ringosec.com",
+  "repository": "github:ringosec/ringosec",
+  "license": "UNLICENSED",
+  "files": ["README.md"]
+}

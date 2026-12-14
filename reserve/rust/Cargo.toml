@@ -1,0 +1,9 @@
+[package]
+name = "ringosec"
+version = "0.0.0"
+edition = "2021"
+description = "Reserved for Ringo Security (ringosec.com)"
+homepage = "https://ringosec.com"
+repository = "https://github.com/ringosec/ringosec"
+license-file = "../../LICENSE.md"
+readme = "README.md"

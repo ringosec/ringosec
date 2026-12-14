@@ -1,0 +1,10 @@
+[project]
+name = "ringosec"
+version = "0.0.0"
+description = "Reserved for Ringo Security (ringosec.com)"
+readme = "README.md"
+[project.urls]
+Homepage = "https://ringosec.com"
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"

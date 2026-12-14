@@ -6,3 +6,4 @@ out/
 .next/
 .wrangler/
 .DS_Store
+dist/
