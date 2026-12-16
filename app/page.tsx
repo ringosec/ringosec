@@ -157,8 +157,7 @@ export default function Page() {
           lead="Free forever for open source."
           tiers={[
             { name: 'Free', price: '$0', description: 'Scan any repo, public or private.', features: ['Reachability filter', 'Agent plugins and MCP check', 'Public and private repos'], cta: <a href="https://github.com/ringosec" className={`${btnGhost} xs:w-full`}>Get started</a> },
-            { name: 'Team', price: 'Per org', description: 'For teams that want the weekly PR.', features: ['Everything in Free', 'Grouped weekly fix PR', 'Proof per fix', 'Webhooks and events'], cta: <a href="https://github.com/ringosec" className={`${btnPrimary} xs:w-full`}>Get started</a> },
-            { name: 'Enterprise', price: 'Custom', description: 'For security and platform teams.', features: ['Everything in Team', 'SSO and audit log', 'Private registries'], cta: <a href="https://github.com/ringosec" className={`${btnGhost} xs:w-full`}>Talk to us</a> },
+            { name: 'Team', price: '$10', description: 'Per repo, per month. Cancel any time.', features: ['Everything in Free', 'One grouped fix PR a week', 'Proof with every fix', 'Monthly report'], cta: <a href="https://github.com/ringosec" className={`${btnPrimary} xs:w-full`}>Get started</a> },
           ]}
         />
       }
