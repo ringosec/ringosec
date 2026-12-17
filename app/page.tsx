@@ -34,6 +34,26 @@ const scan = [
 const btn = 'inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg px-5 text-sm font-medium transition-colors xs:w-auto';
 const btnPrimary = `${btn} bg-foreground text-background hover:bg-foreground/90`;
 const btnGhost = `${btn} border border-white/15 hover:bg-white/[0.06]`;
+const field = 'h-11 w-full rounded-lg border border-white/15 bg-transparent px-3 text-sm';
+
+// Stripe Customer Portal login page (sandbox): the customer gets a one-time link by email to manage or cancel.
+const MANAGE_BILLING_URL = 'https://billing.stripe.com/p/login/test_5kQbJ3gnX4ECb4abc7aMU00';
+
+// Plain HTML form: worker.mjs turns it into a Stripe Checkout session. No client JS.
+function SubscribeForm() {
+  return (
+    <form action="/api/checkout" method="post" className="flex flex-col gap-3">
+      <label className="flex flex-col gap-1 text-sm">GitHub organization
+        <input name="org" required pattern="[A-Za-z0-9](?:[A-Za-z0-9]|-(?=[A-Za-z0-9])){0,38}" autoComplete="organization" placeholder="your-org" className={field} />
+      </label>
+      <label className="flex flex-col gap-1 text-sm">Private repos
+        <input name="repos" type="number" required min={1} max={1000} defaultValue={1} className={field} />
+      </label>
+      <button type="submit" className={`${btnPrimary} xs:w-full`}>Subscribe</button>
+      <a href={MANAGE_BILLING_URL} className={`${btnGhost} xs:w-full`}>Manage billing</a>
+    </form>
+  );
+}
 
 function CodeWindow({ title, children }: { title: string; children: React.ReactNode }) {
   return (
@@ -157,7 +177,7 @@ export default function Page() {
           lead="Free forever for open source."
           tiers={[
             { name: 'Free', price: '$0', description: 'Scan any repo, public or private.', features: ['Reachability filter', 'Agent plugins and MCP check', 'Public and private repos'], cta: <a href="https://github.com/ringosec" className={`${btnGhost} xs:w-full`}>Get started</a> },
-            { name: 'Team', price: '$15', description: 'Per repo, per month, plus tax. Cancel any time.', features: ['Everything in Free', 'One grouped fix PR a week', 'Proof with every fix', 'Monthly report'], cta: <a href="https://github.com/ringosec" className={`${btnPrimary} xs:w-full`}>Get started</a> },
+            { name: 'Team', price: '$15', description: 'Per private repo, per month, plus tax. Public repos are free. Cancel any time.', features: ['Everything in Free', 'One grouped fix PR a week', 'Proof with every fix', 'Monthly report'], cta: <SubscribeForm /> },
           ]}
         />
       }
