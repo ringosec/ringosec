@@ -1,18 +1,41 @@
 {
   "components": {
     "site": {
-      "ok": true,
-      "since": "2026-12-17T06:22:58.738Z"
+      "ok": false,
+      "since": "2026-12-17T07:50:36.945Z"
     },
     "entitlement": {
-      "ok": true,
-      "since": "2026-12-17T06:22:58.738Z"
+      "ok": false,
+      "since": "2026-12-17T07:50:36.945Z"
     },
     "checkout": {
+      "ok": false,
+      "since": "2026-12-17T07:50:36.945Z"
+    },
+    "scan": {
       "ok": true,
-      "since": "2026-12-17T06:22:58.738Z"
+      "since": "2026-12-17T07:50:36.945Z"
     }
   },
-  "incidents": [],
-  "checked": "2026-12-17T06:22:58.738Z"
+  "incidents": [
+    {
+      "component": "checkout",
+      "started": "2026-12-17T07:50:36.945Z",
+      "resolved": null,
+      "detail": "/api/checkout answered HTTP 403, expected 400"
+    },
+    {
+      "component": "entitlement",
+      "started": "2026-12-17T07:50:36.945Z",
+      "resolved": null,
+      "detail": "/api/entitlement?org=ringosec-status-probe answered HTTP 403, expected 200"
+    },
+    {
+      "component": "site",
+      "started": "2026-12-17T07:50:36.945Z",
+      "resolved": null,
+      "detail": "/ answered HTTP 403, expected 200"
+    }
+  ],
+  "checked": "2026-12-17T07:50:36.945Z"
 }
