@@ -5,6 +5,7 @@
 // POST /api/checkout  form: org, repos  -> 303 to Stripe Checkout (Team plan, quantity = private repos)
 // GET  /api/entitlement?org=<github-org> -> { org, active, repos }
 // Manage billing is Stripe's Customer Portal login page: a plain link on the site, no route here.
+// /ingest/*  PostHog reverse proxy: same-origin, so blockers that drop *.posthog.com don't drop our funnel.
 
 const ORG = /^[a-z\d](?:[a-z\d]|-(?=[a-z\d])){0,38}$/; // GitHub org/user name rules
 
@@ -25,6 +26,20 @@ export async function entitlement(env, org) {
   const { data } = await stripe(env, `subscriptions/search?${new URLSearchParams({ query })}`);
   const repos = data.reduce((n, s) => n + s.items.data.reduce((m, i) => m + (i.quantity ?? 0), 0), 0);
   return { org, active: data.length > 0, repos };
+}
+
+// PostHog's documented Cloudflare proxy: static assets from the assets host, the rest from the API host.
+export function ingest(request, url) {
+  const host = url.pathname.startsWith('/ingest/static/') ? 'us-assets.i.posthog.com' : 'us.i.posthog.com';
+  const headers = new Headers(request.headers);
+  headers.delete('cookie'); // our cookies are none of PostHog's business
+  const ip = request.headers.get('cf-connecting-ip');
+  if (ip) headers.set('x-forwarded-for', ip); // geo lookup; the project anonymizes IPs after that
+  return fetch(`https://${host}${url.pathname.slice('/ingest'.length)}${url.search}`, {
+    method: request.method,
+    headers,
+    body: ['GET', 'HEAD'].includes(request.method) ? undefined : request.body,
+  });
 }
 
 async function checkout(env, url, form) {
@@ -53,6 +68,7 @@ async function checkout(env, url, form) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (url.pathname.startsWith('/ingest/')) return ingest(request, url);
     try {
       if (url.pathname === '/api/checkout' && request.method === 'POST') {
         return await checkout(env, url, await request.formData());
