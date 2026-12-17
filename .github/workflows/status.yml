@@ -21,9 +21,10 @@ jobs:
         with:
           ref: status
           path: status
+          persist-credentials: false
       # The Action exactly as customers use it, on our own scripts folder.
       - id: scan
-        uses: ringosec/scan@v1
+        uses: ringosec/scan@b11a1c96768976b8916f7c2b9995bd6fdb3bd552 # v1.0.0
         continue-on-error: true
         with:
           path: scripts
@@ -34,11 +35,14 @@ jobs:
         run: node scripts/status.mjs status/status.json
       - name: record
         working-directory: status
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898299+github-actions[bot]@users.noreply.github.com'
           git add status.json
-          git diff --cached --quiet || { git commit -qm 'status: update'; git push -q; }
+          git diff --cached --quiet || { git commit -qm 'status: update'; git push -q "https://x-access-token:${GH_TOKEN}@github.com/${REPO}.git" HEAD:status; }
       - if: steps.probe.outcome == 'failure'
         run: |
           echo "::error::A status probe is down; see the probe step"
