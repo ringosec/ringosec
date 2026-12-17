@@ -1,8 +1,8 @@
-// One runnable check: the entitlement answer is right for a subscribed and an unsubscribed org,
-// against the Stripe sandbox. Needs STRIPE_SECRET_KEY (test mode only).  npm run check:entitlement
+// One runnable check against the Stripe sandbox: checkout opens a Team session for the org, and the
+// entitlement answer is right for a subscribed and an unsubscribed org (test card pm_card_visa). Needs STRIPE_SECRET_KEY (test mode only).  npm run check:entitlement
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { entitlement } from '../worker.mjs';
+import { checkout, entitlement } from '../worker.mjs';
 
 // The key lives in the macOS keychain, never in a file: see foundation/strategy/billing.md "Where the keys live".
 const fromKeychain = () => {
@@ -48,3 +48,21 @@ for (let i = 0; i < 24; i++) {
 assert.deepEqual(yes, { org: SUBSCRIBED, active: true, repos: REPOS });
 assert.deepEqual(await entitlement(env, UNSUBSCRIBED), { org: UNSUBSCRIBED, active: false, repos: 0 });
 console.log(`ok: ${SUBSCRIBED} active with ${REPOS} repos; ${UNSUBSCRIBED} not active`);
+
+// Checkout: the form opens a subscription session tagged with the org; bad input never reaches Stripe.
+const form = (org, repos) => { const f = new FormData(); f.set('org', org); f.set('repos', repos); return f; };
+const site = new URL('https://ringosec.com/');
+const res = await checkout(env, site, form('Ringosec-Check', '2'));
+assert.equal(res.status, 303);
+const id = res.headers.get('location').match(/\/(cs_test_[A-Za-z0-9]+)/)?.[1];
+assert.ok(id, `checkout did not redirect to a sandbox session: ${res.headers.get('location')}`);
+const session = await api(`checkout/sessions/${id}?expand[]=line_items`);
+assert.equal(session.mode, 'subscription');
+assert.equal(session.metadata.github_org, 'ringosec-check');
+assert.equal(session.line_items.data[0].quantity, 2);
+assert.equal(session.line_items.data[0].price.id, price.id);
+await api(`checkout/sessions/${id}/expire`, {});
+for (const [org, repos] of [['-bad', '1'], ['ok', '0'], ['ok', '1001'], ['ok', '1.5']]) {
+  assert.equal((await checkout(env, site, form(org, repos))).status, 400, `${org}/${repos} should be refused`);
+}
+console.log('ok: checkout opens a 2-repo Team session for ringosec-check; bad input refused');

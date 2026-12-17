@@ -27,7 +27,7 @@ export async function entitlement(env, org) {
   return { org, active: data.length > 0, repos };
 }
 
-async function checkout(env, url, form) {
+export async function checkout(env, url, form) {
   const org = String(form.get('org') ?? '').trim().toLowerCase();
   const repos = Number(form.get('repos') ?? 1);
   if (!ORG.test(org) || !Number.isInteger(repos) || repos < 1 || repos > 1000) {
