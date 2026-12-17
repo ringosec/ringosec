@@ -10,5 +10,5 @@
   ],
   "assets": { "directory": "./out", "binding": "ASSETS", "not_found_handling": "404-page", "run_worker_first": ["/api/*"] },
   // Stripe sandbox (test mode) Team price. STRIPE_SECRET_KEY is a secret: `npx wrangler secret put STRIPE_SECRET_KEY`.
-  "vars": { "STRIPE_PRICE": "price_1UnSSuPNlOkYGm9ISHbbmj87" }
+  "vars": { "STRIPE_PRICE": "price_1UnWTzAUgpoBSfzUX6kQr5u8" }
 }
