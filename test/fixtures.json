@@ -10,6 +10,21 @@
     "checkoutOrg": "ringosec-check",
     "badCheckoutInputs": [["-bad", "1"], ["ok", "0"], ["ok", "1001"], ["ok", "1.5"]]
   },
+  "workos": {
+    "_": "WorkOS staging only. check:signin creates these users and sets a fresh random password each run; none is stored.",
+    "environment": "staging",
+    "keychainService": "ringosec-workos-staging",
+    "clientId": null,
+    "provider": "GitHubOAuth",
+    "githubScopes": ["read:org"],
+    "org": "ringosec-check-subscribed",
+    "otherOrg": "ringosec-check-unsubscribed",
+    "users": {
+      "admin": { "email": "ringosec-check-admin@example.com", "role": "admin" },
+      "member": { "email": "ringosec-check-member@example.com", "role": "member" },
+      "outsider": { "email": "ringosec-check-outsider@example.com", "role": null }
+    }
+  },
   "live": {
     "smokeOrg": "ringosec-smoke-check",
     "probePaths": ["/wp-login.php", "/.env", "/xmlrpc.php"],
