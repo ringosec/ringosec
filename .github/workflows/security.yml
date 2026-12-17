@@ -17,6 +17,17 @@ jobs:
         with:
           persist-credentials: false
       - run: pipx run zizmor==1.* --min-severity medium .github/workflows
+  site:
+    # Our own checks that need no secrets: the PostHog snippet and /ingest proxy stay wired.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - run: node scripts/check-posthog.mjs
   scorecard:
     if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
