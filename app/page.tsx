@@ -7,6 +7,7 @@ import { Container } from '@/components/ui/container';
 import { Typography } from '@/components/ui/typography';
 import { MarkDark } from '@/components/mark';
 import { CopyCommand } from '@/components/copy-command';
+import { TrackedLink } from '@/components/tracked-link';
 import { ArrowRight, Check, GitPullRequest, Radar, ScanSearch, ShieldCheck } from 'lucide-react';
 
 // ponytail: content inline; move to content/ when a second page needs it.
@@ -64,7 +65,7 @@ export default function Page() {
           { href: 'https://github.com/ringosec', label: 'GitHub', external: true },
         ],
         containerSize: 'content',
-        actions: <a href="https://github.com/ringosec" className="inline-flex h-9 items-center rounded-lg bg-foreground px-4 text-sm font-medium text-background">Get started</a>,
+        actions: <TrackedLink location="topbar" href="https://github.com/ringosec" className="inline-flex h-9 items-center rounded-lg bg-foreground px-4 text-sm font-medium text-background">Get started</TrackedLink>,
       }}
       hero={
         <div className="relative isolate border-b border-white/10">
@@ -76,8 +77,8 @@ export default function Page() {
               body="ringosec reads your dependencies, MCP servers and agent skills, keeps only what your code reaches, and sends one fix PR a week."
               actions={
                 <>
-                  <CopyCommand command="npx ringosec scan" />
-                  <a href="https://github.com/ringosec" className={btnPrimary}>Get started <ArrowRight className="size-4" aria-hidden /></a>
+                  <CopyCommand command="npx ringosec scan" location="hero" />
+                  <TrackedLink location="hero" href="https://github.com/ringosec" className={btnPrimary}>Get started <ArrowRight className="size-4" aria-hidden /></TrackedLink>
                 </>
               }
               media={
@@ -156,8 +157,8 @@ export default function Page() {
           title="Free to find. Pay for the fix."
           lead="Free forever for open source."
           tiers={[
-            { name: 'Free', price: '$0', description: 'Scan any repo, public or private.', features: ['Reachability filter', 'Agent plugins and MCP check', 'Public and private repos'], cta: <a href="https://github.com/ringosec" className={`${btnGhost} xs:w-full`}>Get started</a> },
-            { name: 'Team', price: '$15', description: 'Per repo, per month, plus tax. Cancel any time.', features: ['Everything in Free', 'One grouped fix PR a week', 'Proof with every fix', 'Monthly report'], cta: <a href="https://github.com/ringosec" className={`${btnPrimary} xs:w-full`}>Get started</a> },
+            { name: 'Free', price: '$0', description: 'Scan any repo, public or private.', features: ['Reachability filter', 'Agent plugins and MCP check', 'Public and private repos'], cta: <TrackedLink location="pricing" plan="free" href="https://github.com/ringosec" className={`${btnGhost} xs:w-full`}>Get started</TrackedLink> },
+            { name: 'Team', price: '$15', description: 'Per repo, per month, plus tax. Cancel any time.', features: ['Everything in Free', 'One grouped fix PR a week', 'Proof with every fix', 'Monthly report'], cta: <TrackedLink location="pricing" plan="team" href="https://github.com/ringosec" className={`${btnPrimary} xs:w-full`}>Get started</TrackedLink> },
           ]}
         />
       }
@@ -167,7 +168,7 @@ export default function Page() {
           tone="neutral"
           className="pt-0"
           title={<span className="flex flex-col items-center gap-6"><MarkDark size={56} />Spend Monday on your roadmap, not on alerts.</span>}
-          actions={<><CopyCommand command="npx ringosec scan" /><a href="https://github.com/ringosec" className={btnPrimary}>Get started <ArrowRight className="size-4" aria-hidden /></a></>}
+          actions={<><CopyCommand command="npx ringosec scan" location="bottom_cta" /><TrackedLink location="bottom_cta" href="https://github.com/ringosec" className={btnPrimary}>Get started <ArrowRight className="size-4" aria-hidden /></TrackedLink></>}
         />
       }
       footer={{
