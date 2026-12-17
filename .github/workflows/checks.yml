@@ -1,0 +1,19 @@
+name: third-party checks
+on:
+  pull_request:
+  schedule: [{ cron: '17 6 * * *' }]
+  workflow_dispatch:
+permissions: { contents: read }
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm run check:live
+      - name: stripe sandbox
+        env: { STRIPE_SECRET_KEY: '${{ secrets.STRIPE_SANDBOX_KEY }}' }
+        if: env.STRIPE_SECRET_KEY != ''
+        run: npm run check:entitlement
