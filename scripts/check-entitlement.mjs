@@ -1,10 +1,19 @@
 // One runnable check: the entitlement answer is right for a subscribed and an unsubscribed org,
 // against the Stripe sandbox. Needs STRIPE_SECRET_KEY (test mode only).  npm run check:entitlement
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
 import { entitlement } from '../worker.mjs';
 
-const key = process.env.STRIPE_SECRET_KEY ?? '';
-assert.match(key, /^(sk|rk)_test_/, 'put a sandbox key in .dev.vars: STRIPE_SECRET_KEY=sk_test_...');
+// The key lives in the macOS keychain, never in a file: see foundation/strategy/billing.md "Where the keys live".
+const fromKeychain = () => {
+  try {
+    return execFileSync('security', ['find-generic-password', '-s', 'ringosec-stripe-sandbox', '-a', 'STRIPE_SECRET_KEY', '-w'], { encoding: 'utf8' }).trim();
+  } catch {
+    return '';
+  }
+};
+const key = process.env.STRIPE_SECRET_KEY || fromKeychain();
+assert.match(key, /^(sk|rk)_test_/, 'no sandbox key: security add-generic-password -s ringosec-stripe-sandbox -a STRIPE_SECRET_KEY -w');
 
 const api = async (path, params) => {
   const res = await fetch(`https://api.stripe.com/v1/${path}`, {
