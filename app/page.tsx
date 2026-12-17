@@ -177,7 +177,7 @@ export default function Page() {
         groups: [
           { title: 'Product', links: [{ href: '#how', label: 'How it works' }, { href: '#agents', label: 'Agents' }, { href: '#pricing', label: 'Pricing' }] },
           { title: 'Company', links: [{ href: 'https://github.com/ringosec', label: 'GitHub', external: true }, { href: 'https://github.com/ringosec/ringosec/blob/main/SECURITY.md', label: 'Security', external: true }] },
-          { title: 'Support', links: [{ href: 'https://feedback.ringosec.com/', label: 'Feedback', external: true }, { href: 'https://feedback.ringosec.com/changelog', label: 'Changelog', external: true }, { href: 'https://feedback.ringosec.com/help', label: 'Help', external: true }] },
+          { title: 'Support', links: [{ href: 'https://github.com/ringosec/scan/issues', label: 'Feedback', external: true }, { href: 'https://github.com/ringosec/scan/releases', label: 'Changelog', external: true }, { href: '/help', label: 'Help' }] },
         ],
         copyright: `© ${new Date().getFullYear()} Ringo Security`,
       }}
