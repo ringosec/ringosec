@@ -6,8 +6,9 @@
     "dev": "next dev --port 3010",
     "build": "next build",
     "start": "next start",
-    "check:entitlement": "node scripts/check-entitlement.mjs",
-    "check:live": "node scripts/check-live.mjs"
+    "check:entitlement": "node scripts/check-entitlement.mjs && node scripts/stripe-scenarios.mjs",
+    "check:live": "node scripts/check-live.mjs",
+    "stripe:scenario": "node scripts/stripe-scenarios.mjs"
   },
   "dependencies": {
     "@base-ui-components/react": "^1.0.0-beta.6",

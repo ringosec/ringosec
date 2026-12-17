@@ -23,6 +23,32 @@ Change it there, never inline in a script.
 
 Never test with a live card or a real purchase: the sandbox runs the same code with Stripe's test cards.
 
+## Stripe billing scenarios
+
+Every billing case the entitlement must answer right lives as one row in `test/fixtures.json`
+(`stripe.scenarios`). `check:entitlement` runs them all in parallel on Stripe test clocks, which move
+time forward a month in seconds, and deletes each clock afterwards (that removes its customer too).
+
+| Scenario | Card or steps | Stripe leaves it | Entitled |
+|---|---|---|---|
+| `active` | `pm_card_visa` | active | yes, 3 repos |
+| `declined` | `pm_card_chargeDeclined` | refuses the card, no subscription | no |
+| `insufficient-funds` | `pm_card_chargeDeclinedInsufficientFunds` | refuses the card, no subscription | no |
+| `expired-card` | `pm_card_chargeDeclinedExpiredCard` | refuses the card, no subscription | no |
+| `3ds-required` | `pm_card_authenticationRequired` | incomplete | no |
+| `3ds-on-setup` | `pm_card_authenticationRequiredOnSetup` | incomplete (no one there to approve) | no |
+| `first-charge-fails` | `pm_card_chargeCustomerFail` | incomplete | no |
+| `renewal-fails` | card starts failing, a month passes | past_due | yes (grace while Stripe retries) |
+| `renewal-gives-up` | card fails, two months pass | canceled | no |
+| `canceled` | canceled now | canceled | no |
+| `cancel-at-period-end` | cancel at period end, a month passes | canceled | no |
+| `seats-change` | quantity 3 → 5 | active | yes, 5 repos |
+
+To reproduce one case by hand and keep it: `npm run stripe:scenario -- renewal-fails`. It prints the
+org, customer, subscription and clock; ask `/api/entitlement?org=<org>` against a local worker, then
+delete the clock in the Stripe dashboard (Billing → Test clocks). A new case is a new row: card or
+steps, the status Stripe should reach, and whether that org should be entitled.
+
 ## Not yet covered
 
 - **GitHub App sign-in (app 6258062):** no check until the App's private key is stored as a repo secret.

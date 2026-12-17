@@ -8,11 +8,132 @@
     "subscribedRepos": 3,
     "unsubscribedOrg": "ringosec-check-unsubscribed",
     "checkoutOrg": "ringosec-check",
-    "badCheckoutInputs": [["-bad", "1"], ["ok", "0"], ["ok", "1001"], ["ok", "1.5"]]
+    "badCheckoutInputs": [
+      [
+        "-bad",
+        "1"
+      ],
+      [
+        "ok",
+        "0"
+      ],
+      [
+        "ok",
+        "1001"
+      ],
+      [
+        "ok",
+        "1.5"
+      ]
+    ],
+    "scenarioOrgPrefix": "rc",
+    "scenarios": [
+      {
+        "name": "active",
+        "card": "pm_card_visa",
+        "status": "active",
+        "entitled": true,
+        "repos": 3
+      },
+      {
+        "name": "declined",
+        "card": "pm_card_chargeDeclined",
+        "status": "refused",
+        "entitled": false
+      },
+      {
+        "name": "insufficient-funds",
+        "card": "pm_card_chargeDeclinedInsufficientFunds",
+        "status": "refused",
+        "entitled": false
+      },
+      {
+        "name": "expired-card",
+        "card": "pm_card_chargeDeclinedExpiredCard",
+        "status": "refused",
+        "entitled": false
+      },
+      {
+        "name": "3ds-required",
+        "card": "pm_card_authenticationRequired",
+        "status": "incomplete",
+        "entitled": false
+      },
+      {
+        "name": "3ds-on-setup",
+        "card": "pm_card_authenticationRequiredOnSetup",
+        "status": "incomplete",
+        "entitled": false
+      },
+      {
+        "name": "renewal-fails",
+        "card": "pm_card_visa",
+        "then": [
+          "renewal-card-fails",
+          "advance-1-month"
+        ],
+        "status": "past_due",
+        "entitled": true,
+        "repos": 3
+      },
+      {
+        "name": "renewal-gives-up",
+        "card": "pm_card_visa",
+        "then": [
+          "renewal-card-fails",
+          "advance-1-month",
+          "advance-1-month"
+        ],
+        "status": "canceled",
+        "entitled": false
+      },
+      {
+        "name": "canceled",
+        "card": "pm_card_visa",
+        "then": [
+          "cancel-now"
+        ],
+        "status": "canceled",
+        "entitled": false
+      },
+      {
+        "name": "cancel-at-period-end",
+        "card": "pm_card_visa",
+        "then": [
+          "cancel-at-period-end",
+          "advance-1-month"
+        ],
+        "status": "canceled",
+        "entitled": false
+      },
+      {
+        "name": "seats-change",
+        "card": "pm_card_visa",
+        "then": [
+          "set-repos-5"
+        ],
+        "status": "active",
+        "entitled": true,
+        "repos": 5
+      },
+      {
+        "name": "first-charge-fails",
+        "card": "pm_card_chargeCustomerFail",
+        "status": "incomplete",
+        "entitled": false
+      }
+    ]
   },
   "live": {
     "smokeOrg": "ringosec-smoke-check",
-    "probePaths": ["/wp-login.php", "/.env", "/xmlrpc.php"],
-    "cspMustAllow": ["https://*.posthog.com", "https://checkout.stripe.com"]
+    "probePaths": [
+      "/wp-login.php",
+      "/.env",
+      "/xmlrpc.php"
+    ],
+    "cspMustAllow": [
+      "https://*.posthog.com",
+      "https://checkout.stripe.com"
+    ]
   }
 }
