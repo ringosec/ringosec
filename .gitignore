@@ -7,3 +7,6 @@ out/
 .wrangler/
 .DS_Store
 dist/
+
+# wrangler local secrets (STRIPE_SECRET_KEY)
+.dev.vars

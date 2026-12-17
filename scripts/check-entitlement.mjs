@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { entitlement } from '../worker.mjs';
 
 const key = process.env.STRIPE_SECRET_KEY ?? '';
-assert.match(key, /^(sk|rk)_test_/, 'set STRIPE_SECRET_KEY to a sandbox (test mode) key');
+assert.match(key, /^(sk|rk)_test_/, 'put a sandbox key in .dev.vars: STRIPE_SECRET_KEY=sk_test_...');
 
 const api = async (path, params) => {
   const res = await fetch(`https://api.stripe.com/v1/${path}`, {
@@ -18,8 +18,8 @@ const api = async (path, params) => {
 };
 
 const SUBSCRIBED = 'ringosec-check-subscribed', UNSUBSCRIBED = 'ringosec-check-unsubscribed', REPOS = 3;
-const price = (await api('prices?lookup_keys[]=team_monthly&active=true')).data[0];
-assert.ok(price, 'no active price with lookup_key team_monthly');
+const price = (await api('prices?lookup_keys[]=ringosec_team_monthly&active=true')).data[0];
+assert.ok(price, 'no active price with lookup_key ringosec_team_monthly');
 const env = { STRIPE_SECRET_KEY: key, STRIPE_PRICE: price.id };
 
 // Find-or-create the subscribed fixture (kept between runs: Stripe Search lags new objects ~1 min).

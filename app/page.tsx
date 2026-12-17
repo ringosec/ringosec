@@ -37,7 +37,7 @@ const btnGhost = `${btn} border border-white/15 hover:bg-white/[0.06]`;
 const field = 'h-11 w-full rounded-lg border border-white/15 bg-transparent px-3 text-sm';
 
 // Stripe Customer Portal login page (sandbox): the customer gets a one-time link by email to manage or cancel.
-const MANAGE_BILLING_URL = 'https://billing.stripe.com/p/login/test_TODO';
+const MANAGE_BILLING_URL = 'https://billing.stripe.com/p/login/test_5kQbJ3gnX4ECb4abc7aMU00';
 
 // Plain HTML form: worker.mjs turns it into a Stripe Checkout session. No client JS.
 function SubscribeForm() {

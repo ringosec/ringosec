@@ -6,7 +6,7 @@
     "dev": "next dev --port 3010",
     "build": "next build",
     "start": "next start",
-    "check:entitlement": "node scripts/check-entitlement.mjs"
+    "check:entitlement": "node --env-file-if-exists=.dev.vars scripts/check-entitlement.mjs"
   },
   "dependencies": {
     "@base-ui-components/react": "^1.0.0-beta.6",
