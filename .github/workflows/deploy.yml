@@ -20,6 +20,9 @@ jobs:
           node-version: 22
       - run: npm ci --ignore-scripts
       - run: npm run build
+        env:
+          # Public client token for the Ringo Security PostHog project (823769); safe in the page.
+          NEXT_PUBLIC_POSTHOG_KEY: phc_DiVUVHyS7WYiF6s7NrkLHm3HRaAZgYwMyxMuuFWTiSA4
       - name: deploy to Cloudflare (static assets on Workers)
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
