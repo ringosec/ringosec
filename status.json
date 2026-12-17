@@ -1,0 +1,18 @@
+{
+  "components": {
+    "site": {
+      "ok": true,
+      "since": "2026-12-17T06:22:58.738Z"
+    },
+    "entitlement": {
+      "ok": true,
+      "since": "2026-12-17T06:22:58.738Z"
+    },
+    "checkout": {
+      "ok": true,
+      "since": "2026-12-17T06:22:58.738Z"
+    }
+  },
+  "incidents": [],
+  "checked": "2026-12-17T06:22:58.738Z"
+}
