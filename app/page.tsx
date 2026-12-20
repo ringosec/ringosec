@@ -84,7 +84,7 @@ export default function Page() {
           { href: 'https://github.com/ringosec', label: 'GitHub', external: true },
         ],
         containerSize: 'content',
-        actions: <a href="https://github.com/ringosec" className="inline-flex h-9 items-center rounded-lg bg-foreground px-4 text-sm font-medium text-background">Get started</a>,
+        actions: <a href="https://github.com/ringosec" data-event="install_clicked" className="inline-flex h-9 items-center rounded-lg bg-foreground px-4 text-sm font-medium text-background">Get started</a>,
       }}
       hero={
         <div className="relative isolate border-b border-white/10">
@@ -97,7 +97,7 @@ export default function Page() {
               actions={
                 <>
                   <CopyCommand command="npx ringosec scan" />
-                  <a href="https://github.com/ringosec" className={btnPrimary}>Get started <ArrowRight className="size-4" aria-hidden /></a>
+                  <a href="https://github.com/ringosec" data-event="install_clicked" className={btnPrimary}>Get started <ArrowRight className="size-4" aria-hidden /></a>
                 </>
               }
               media={
@@ -176,7 +176,7 @@ export default function Page() {
           title="Free to find. Pay for the fix."
           lead="Free forever for open source."
           tiers={[
-            { name: 'Free', price: '$0', description: 'Scan any repo, public or private.', features: ['Reachability filter', 'Agent plugins and MCP check', 'Public and private repos'], cta: <a href="https://github.com/ringosec" className={`${btnGhost} xs:w-full`}>Get started</a> },
+            { name: 'Free', price: '$0', description: 'Scan any repo, public or private.', features: ['Reachability filter', 'Agent plugins and MCP check', 'Public and private repos'], cta: <a href="https://github.com/ringosec" data-event="install_clicked" className={`${btnGhost} xs:w-full`}>Get started</a> },
             { name: 'Team', price: '$15', description: 'Per private repo, per month, plus tax. Public repos are free. Cancel any time.', features: ['Everything in Free', 'One grouped fix PR a week', 'Proof with every fix', 'Monthly report'], cta: <SubscribeForm /> },
           ]}
         />
@@ -187,7 +187,7 @@ export default function Page() {
           tone="neutral"
           className="pt-0"
           title={<span className="flex flex-col items-center gap-6"><MarkDark size={56} />Spend Monday on your roadmap, not on alerts.</span>}
-          actions={<><CopyCommand command="npx ringosec scan" /><a href="https://github.com/ringosec" className={btnPrimary}>Get started <ArrowRight className="size-4" aria-hidden /></a></>}
+          actions={<><CopyCommand command="npx ringosec scan" /><a href="https://github.com/ringosec" data-event="install_clicked" className={btnPrimary}>Get started <ArrowRight className="size-4" aria-hidden /></a></>}
         />
       }
       footer={{
@@ -197,7 +197,7 @@ export default function Page() {
         groups: [
           { title: 'Product', links: [{ href: '#how', label: 'How it works' }, { href: '#agents', label: 'Agents' }, { href: '#pricing', label: 'Pricing' }] },
           { title: 'Company', links: [{ href: 'https://github.com/ringosec', label: 'GitHub', external: true }, { href: 'https://github.com/ringosec/ringosec/blob/main/SECURITY.md', label: 'Security', external: true }] },
-          { title: 'Support', links: [{ href: 'https://feedback.ringosec.com/', label: 'Feedback', external: true }, { href: 'https://feedback.ringosec.com/changelog', label: 'Changelog', external: true }, { href: 'https://feedback.ringosec.com/help', label: 'Help', external: true }] },
+          { title: 'Support', links: [{ href: 'https://feedback.ringosec.com/', label: 'Feedback', external: true }, { href: 'https://feedback.ringosec.com/changelog', label: 'Changelog', external: true }, { href: 'https://feedback.ringosec.com/help', label: 'Help', external: true }, { href: '/status', label: 'Status' }] },
         ],
         copyright: `© ${new Date().getFullYear()} Ringo Security`,
       }}
