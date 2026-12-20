@@ -34,6 +34,26 @@ const scan = [
 const btn = 'inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg px-5 text-sm font-medium transition-colors xs:w-auto';
 const btnPrimary = `${btn} bg-foreground text-background hover:bg-foreground/90`;
 const btnGhost = `${btn} border border-white/15 hover:bg-white/[0.06]`;
+const field = 'h-11 w-full rounded-lg border border-white/15 bg-transparent px-3 text-sm';
+
+// Stripe Customer Portal login page (sandbox): the customer gets a one-time link by email to manage or cancel.
+const MANAGE_BILLING_URL = 'https://billing.stripe.com/p/login/00wdR898U9ka2f8bU7dIA00';
+
+// Plain HTML form: worker.mjs turns it into a Stripe Checkout session. No client JS.
+function SubscribeForm() {
+  return (
+    <form action="/api/checkout" method="post" className="flex flex-col gap-3">
+      <label className="flex flex-col gap-1 text-sm">GitHub organization
+        <input name="org" required pattern="[A-Za-z0-9](?:[A-Za-z0-9]|-(?=[A-Za-z0-9])){0,38}" autoComplete="organization" placeholder="your-org" className={field} />
+      </label>
+      <label className="flex flex-col gap-1 text-sm">Private repos
+        <input name="repos" type="number" required min={1} max={1000} defaultValue={1} className={field} />
+      </label>
+      <button type="submit" className={`${btnPrimary} xs:w-full`}>Subscribe</button>
+      <a href={MANAGE_BILLING_URL} className={`${btnGhost} xs:w-full`}>Manage billing</a>
+    </form>
+  );
+}
 
 function CodeWindow({ title, children }: { title: string; children: React.ReactNode }) {
   return (
@@ -64,7 +84,7 @@ export default function Page() {
           { href: 'https://github.com/ringosec', label: 'GitHub', external: true },
         ],
         containerSize: 'content',
-        actions: <a href="https://github.com/ringosec" className="inline-flex h-9 items-center rounded-lg bg-foreground px-4 text-sm font-medium text-background">Get started</a>,
+        actions: <a href="https://github.com/ringosec" data-event="install_clicked" className="inline-flex h-9 items-center rounded-lg bg-foreground px-4 text-sm font-medium text-background">Get started</a>,
       }}
       hero={
         <div className="relative isolate border-b border-white/10">
@@ -77,7 +97,7 @@ export default function Page() {
               actions={
                 <>
                   <CopyCommand command="npx ringosec scan" />
-                  <a href="https://github.com/ringosec" className={btnPrimary}>Get started <ArrowRight className="size-4" aria-hidden /></a>
+                  <a href="https://github.com/ringosec" data-event="install_clicked" className={btnPrimary}>Get started <ArrowRight className="size-4" aria-hidden /></a>
                 </>
               }
               media={
@@ -156,8 +176,8 @@ export default function Page() {
           title="Free to find. Pay for the fix."
           lead="Free forever for open source."
           tiers={[
-            { name: 'Free', price: '$0', description: 'Scan any repo, public or private.', features: ['Reachability filter', 'Agent plugins and MCP check', 'Public and private repos'], cta: <a href="https://github.com/ringosec" className={`${btnGhost} xs:w-full`}>Get started</a> },
-            { name: 'Team', price: '$15', description: 'Per repo, per month, plus tax. Cancel any time.', features: ['Everything in Free', 'One grouped fix PR a week', 'Proof with every fix', 'Monthly report'], cta: <a href="https://github.com/ringosec" className={`${btnPrimary} xs:w-full`}>Get started</a> },
+            { name: 'Free', price: '$0', description: 'Scan any repo, public or private.', features: ['Reachability filter', 'Agent plugins and MCP check', 'Public and private repos'], cta: <a href="https://github.com/ringosec" data-event="install_clicked" className={`${btnGhost} xs:w-full`}>Get started</a> },
+            { name: 'Team', price: '$15', description: 'Per private repo, per month, plus tax. Public repos are free. Cancel any time.', features: ['Everything in Free', 'One grouped fix PR a week', 'Proof with every fix', 'Monthly report'], cta: <SubscribeForm /> },
           ]}
         />
       }
@@ -167,7 +187,7 @@ export default function Page() {
           tone="neutral"
           className="pt-0"
           title={<span className="flex flex-col items-center gap-6"><MarkDark size={56} />Spend Monday on your roadmap, not on alerts.</span>}
-          actions={<><CopyCommand command="npx ringosec scan" /><a href="https://github.com/ringosec" className={btnPrimary}>Get started <ArrowRight className="size-4" aria-hidden /></a></>}
+          actions={<><CopyCommand command="npx ringosec scan" /><a href="https://github.com/ringosec" data-event="install_clicked" className={btnPrimary}>Get started <ArrowRight className="size-4" aria-hidden /></a></>}
         />
       }
       footer={{
@@ -177,7 +197,7 @@ export default function Page() {
         groups: [
           { title: 'Product', links: [{ href: '#how', label: 'How it works' }, { href: '#agents', label: 'Agents' }, { href: '#pricing', label: 'Pricing' }] },
           { title: 'Company', links: [{ href: 'https://github.com/ringosec', label: 'GitHub', external: true }, { href: 'https://github.com/ringosec/ringosec/blob/main/SECURITY.md', label: 'Security', external: true }] },
-          { title: 'Support', links: [{ href: 'https://github.com/ringosec/scan/issues', label: 'Feedback', external: true }, { href: 'https://github.com/ringosec/scan/releases', label: 'Changelog', external: true }, { href: '/help', label: 'Help' }] },
+          { title: 'Support', links: [{ href: 'https://github.com/ringosec/scan/issues', label: 'Feedback', external: true }, { href: 'https://github.com/ringosec/scan/releases', label: 'Changelog', external: true }, { href: '/help', label: 'Help' }, { href: '/status', label: 'Status' }] },
         ],
         copyright: `© ${new Date().getFullYear()} Ringo Security`,
       }}

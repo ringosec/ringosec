@@ -1,10 +1,14 @@
 {
   // Static assets on Workers: free, commercial use allowed, no per-request billing for asset hits.
+  // worker.mjs answers /api/* (billing) and /ingest/* (PostHog proxy); every other path is a static asset.
   "name": "ringosec",
+  "main": "worker.mjs",
   "compatibility_date": "2026-12-01",
   "routes": [
     { "pattern": "ringosec.com", "custom_domain": true },
     { "pattern": "www.ringosec.com", "custom_domain": true }
   ],
-  "assets": { "directory": "./out", "not_found_handling": "404-page" }
+  "assets": { "directory": "./out", "binding": "ASSETS", "not_found_handling": "404-page", "run_worker_first": ["/api/*", "/ingest/*"] },
+  // Stripe sandbox (test mode) Team price. STRIPE_SECRET_KEY is a secret: `npx wrangler secret put STRIPE_SECRET_KEY`.
+  "vars": { "STRIPE_PRICE": "price_1UnWTzAUgpoBSfzUX6kQr5u8" }
 }
