@@ -1,12 +1,10 @@
 'use client';
 // ringosec.com/status: the Interlace StatusTemplate fed with Ringo's own data and theme (app/globals.css).
-// Data: status.json on the repo's `status` branch, written by .github/workflows/status.yml.
-// Read from GitHub, not from this site, so a new result needs no deploy.
+// Data: /api/status, which the Worker's Cron Trigger (worker.mjs `probe`) keeps in D1 every 15 minutes.
 import { useEffect, useState } from 'react';
 import { StatusTemplate } from '@/components/ui/templates/status-template';
 
-const SOURCE = 'https://raw.githubusercontent.com/ringosec/ringosec/status/status.json';
-const RUNS = 'https://github.com/ringosec/ringosec/actions/workflows/status.yml';
+const SOURCE = '/api/status';
 const NAMES: Record<string, string> = {
   site: 'ringosec.com',
   entitlement: 'Entitlement API (/api/entitlement)',
@@ -47,7 +45,7 @@ export default function StatusPage() {
           detail: i.detail,
         }))}
         formatTime={when}
-        footer={<>Checked every 15 minutes by <a href={RUNS} className="underline">GitHub Actions</a>. Last recorded {when(data.checked)}.</>}
+        footer={<>Checked every 15 minutes. Last checked {when(data.checked)}.</>}
       />
     </>
   );

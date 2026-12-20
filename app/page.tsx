@@ -39,7 +39,10 @@ const field = 'h-11 w-full rounded-lg border border-white/15 bg-transparent px-3
 // Stripe Customer Portal login page (sandbox): the customer gets a one-time link by email to manage or cancel.
 const MANAGE_BILLING_URL = 'https://billing.stripe.com/p/login/00wdR898U9ka2f8bU7dIA00';
 
-// Plain HTML form: worker.mjs turns it into a Stripe Checkout session. No client JS.
+// Turnstile site key, public. Unset (local, sandbox): no widget, and worker.mjs skips the check.
+const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
+
+// Plain HTML form: worker.mjs turns it into a Stripe Checkout session. Turnstile is the only client JS.
 function SubscribeForm() {
   return (
     <form action="/api/checkout" method="post" className="flex flex-col gap-3">
@@ -49,6 +52,12 @@ function SubscribeForm() {
       <label className="flex flex-col gap-1 text-sm">Private repos
         <input name="repos" type="number" required min={1} max={1000} defaultValue={1} className={field} />
       </label>
+      {TURNSTILE_SITE_KEY && (
+        <>
+          <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer />
+          <div className="cf-turnstile" data-sitekey={TURNSTILE_SITE_KEY} data-theme="dark" />
+        </>
+      )}
       <button type="submit" className={`${btnPrimary} xs:w-full`}>Subscribe</button>
       <a href={MANAGE_BILLING_URL} className={`${btnGhost} xs:w-full`}>Manage billing</a>
     </form>

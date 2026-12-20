@@ -9,7 +9,8 @@
     "check:entitlement": "node scripts/check-entitlement.mjs && node scripts/stripe-scenarios.mjs",
     "check:live": "node scripts/check-live.mjs",
     "stripe:scenario": "node scripts/stripe-scenarios.mjs",
-    "check:posthog": "node scripts/check-posthog.mjs"
+    "check:posthog": "node scripts/check-posthog.mjs",
+    "check:cloudflare": "node scripts/check-cloudflare.mjs"
   },
   "dependencies": {
     "@base-ui-components/react": "^1.0.0-beta.6",
