@@ -33,11 +33,11 @@ export default function Help() {
 
         <h2 id="security">What leaves your runner</h2>
         <p>The scan runs on your own GitHub Actions runner, and your code never leaves it.</p>
-        <p>On a private repo, the Action asks <code>ringosec.com/api/entitlement</code> whether the organization has the Team plan. It sends the organization name. On a public repo it skips this check.</p>
+        <p>On a private repo, the Action may ask <code>ringosec.com/api/entitlement</code> whether the organization has the Team plan. That request sends only the organization name. On a public repo it is never made.</p>
 
         <h2 id="pricing">Pricing</h2>
-        <p>Free for public repos. $15 per private repo per month, plus tax. See <a href="/#pricing">pricing</a>.</p>
-        <p>On a private repo without the Team plan, the scan still runs and adds one warning. If the plan check fails, the scan runs anyway.</p>
+        <p>The scan is free today. The Team plan is coming: the planned price is $15 per private repo per month, plus tax, and it is not on sale yet. See <a href="/#pricing">pricing</a>.</p>
+        <p>On a private repo, the scan runs with or without the Team plan.</p>
 
         <h2 id="report">Report a vulnerability</h2>
         <p>Open the <strong>Security</strong> tab on <a href="https://github.com/ringosec/ringosec">github.com/ringosec/ringosec</a> and choose <strong>Report a vulnerability</strong>. Please don&apos;t open a public issue. We reply within 3 working days.</p>
