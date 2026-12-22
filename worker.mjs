@@ -28,11 +28,12 @@ async function stripe(env, path, params) {
 }
 
 export async function cachedEntitlement(env, org) {
-  const hit = await env.CACHE?.get(`ent:${org}`, 'json');
+  // The cache is optional: a KV error is logged, and Stripe still answers.
+  const hit = await env.CACHE?.get(`ent:${org}`, 'json').catch(console.error);
   if (hit) return hit;
   const fresh = await entitlement(env, org);
   // ponytail: KV free tier is ~1k writes/day; past that, swap to caches.default (no write cap).
-  await env.CACHE?.put(`ent:${org}`, JSON.stringify(fresh), { expirationTtl: 300 });
+  await env.CACHE?.put(`ent:${org}`, JSON.stringify(fresh), { expirationTtl: 300 }).catch(console.error);
   return fresh;
 }
 
