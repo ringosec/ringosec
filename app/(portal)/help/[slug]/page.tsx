@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { Survey } from '@ringosec/desk/survey';
 import { Container } from '@/components/ui/container';
 import { Prose } from '@/components/ui/prose';
 import { articles, categories } from '@/content/help';
@@ -26,7 +27,8 @@ export default async function HelpArticle(props: Props) {
           <h1>{article.title}</h1>
           {article.body}
         </Prose>
-        <p className="mt-10 border-t border-white/10 pt-6 text-sm text-muted-foreground">Something missing or wrong? <a href="/feedback" className="text-brand-text underline">Tell us</a>.</p>
+        <Survey page={`/help/${article.slug}`} />
+        <p className="mt-6 text-sm text-muted-foreground">Something missing or wrong? <a href="/feedback" className="text-brand-text underline">Tell us</a>.</p>
       </main>
       <nav aria-label="Help articles" className="space-y-6 text-sm md:order-1">
         {categories.map((c) => (

@@ -79,6 +79,31 @@ export function FeedbackBoard() {
   );
 }
 
+/** What is planned or being built, for the roadmap. Renders nothing if there is none or the API is down. */
+export function RoadmapVotes() {
+  const [posts, setPosts] = useState<Post[]>([]);
+
+  useEffect(() => {
+    api().then((d) => setPosts(d.posts.filter((p: Post) => p.status === 'planned' || p.status === 'building')), () => {});
+  }, []);
+
+  if (!posts.length) return null;
+  return (
+    <section aria-labelledby="asked" className="mt-12">
+      <h2 id="asked" className="font-heading text-lg font-semibold">Asked for by you</h2>
+      <p className="mt-1 text-sm text-muted-foreground">Vote on the <a href="/feedback" className="text-brand-text underline">feedback board</a>.</p>
+      <ul className="mt-4 grid gap-3 md:grid-cols-2">
+        {posts.map((p) => (
+          <li key={p.id} className="rounded-xl border border-white/10 bg-card p-4">
+            <h3 className="font-medium break-words"><a href="/feedback" className="hover:underline">{p.title}</a></h3>
+            <p className="mt-1 text-sm text-muted-foreground">{STATUS[p.status]} · {p.votes} {p.votes === 1 ? 'vote' : 'votes'}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
 function PostForm() {
   const [kind, setKind] = useState<Kind>('idea');
   const [state, setState] = useState<'idle' | 'sending' | 'sent'>('idle');

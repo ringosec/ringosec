@@ -1,10 +1,12 @@
 // Runs worker.mjs under `wrangler dev` (local D1 + KV, no Cloudflare login) and checks each free service:
-//   Cron Trigger -> D1 status rows -> /api/status;  KV entitlement cache;  Turnstile rejects a failed token.
+//   Cron Trigger -> D1 status rows -> /api/status;  KV entitlement cache;  Turnstile rejects a failed token;
+//   /admin refuses without a Cloudflare Access token and accepts one signed by a local stand-in issuer.
 // Needs the Stripe sandbox key (keychain or STRIPE_SECRET_KEY, test mode only) and a built ./out.
 //   npm run check:cloudflare
 import assert from 'node:assert/strict';
 import { execFileSync, spawn } from 'node:child_process';
 import { mkdtempSync, rmSync } from 'node:fs';
+import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
@@ -18,8 +20,21 @@ const state = mkdtempSync(join(tmpdir(), 'ringosec-wrangler-'));
 const wrangler = ['--yes', 'wrangler@4'];
 const run = (args) => execFileSync('npx', [...wrangler, ...args], { stdio: 'inherit' });
 
+// A stand-in for Cloudflare Access: publishes the public half of a key made for this run.
+const rsa = { name: 'RSASSA-PKCS1-v1_5', modulusLength: 2048, publicExponent: new Uint8Array([1, 0, 1]), hash: 'SHA-256' };
+const pair = await crypto.subtle.generateKey(rsa, true, ['sign', 'verify']);
+const jwk = { ...(await crypto.subtle.exportKey('jwk', pair.publicKey)), kid: 'local' };
+const access = createServer((_req, res) => res.end(JSON.stringify({ keys: [jwk] })));
+await new Promise((done) => access.listen(0, '127.0.0.1', done));
+const issuer = `http://127.0.0.1:${access.address().port}`;
+const b64 = (value) => Buffer.from(JSON.stringify(value)).toString('base64url');
+const token = async (aud) => {
+  const data = `${b64({ alg: 'RS256', kid: 'local' })}.${b64({ iss: issuer, aud: [aud], exp: Math.floor(Date.now() / 1000) + 600 })}`;
+  return `${data}.${Buffer.from(await crypto.subtle.sign(rsa.name, pair.privateKey, new TextEncoder().encode(data))).toString('base64url')}`;
+};
+
 // Turnstile's documented always-fail test secret: checkout must answer 403.
-const env = { ...process.env, CLOUDFLARE_INCLUDE_PROCESS_ENV: 'true', STRIPE_SECRET_KEY: key, TURNSTILE_SECRET: '2x0000000000000000000000000000000AA' };
+const env = { ...process.env, CLOUDFLARE_INCLUDE_PROCESS_ENV: 'true', STRIPE_SECRET_KEY: key, TURNSTILE_SECRET: '2x0000000000000000000000000000000AA', ACCESS_TEAM_URL: issuer, ACCESS_AUD: 'local-check' };
 run(['d1', 'migrations', 'apply', 'DB', '--local', '--persist-to', state]);
 const dev = spawn('npx', [...wrangler, 'dev', '--local', '--port', String(port), '--persist-to', state], { env, stdio: 'ignore', detached: true });
 try {
@@ -56,7 +71,29 @@ try {
   const votes = await Promise.all(Array.from({ length: 12 }, () => send('/1/vote', 'PUT')));
   assert.deepEqual([...new Set(votes.map((r) => r.status))].sort(), [404, 429], 'votes on a missing post are refused, then rate limited');
   console.log('ok   feedback: list, human check, rate limit');
+
+  // Desk: public forms keep the human check; the private page wants a token for this audience.
+  for (const [path, form] of [['support', { email: 'dev@example.com', body: 'Never stored: the token fails.' }], ['survey', { page: '/help/privacy', answer: 'no' }]]) {
+    const res = await fetch(`${base}/api/${path}`, { method: 'POST', body: new URLSearchParams(form), headers: { origin: base } });
+    assert.equal(res.status, 403, `${path} with a failed Turnstile token answered ${res.status}`);
+  }
+  console.log('ok   support and survey: human check');
+
+  const open = (path, jwt) => fetch(`${base}${path}`, { headers: jwt ? { 'cf-access-jwt-assertion': jwt } : {}, redirect: 'manual' });
+  for (const path of ['/admin', '/admin.html', '/admin.txt', '/admin/api/overview']) {
+    assert.equal((await open(path)).status, 403, `${path} without a token`);
+    assert.equal((await open(path, await token('someone-else'))).status, 403, `${path} with another app's token`);
+  }
+  const good = await token('local-check');
+  const page = await open('/admin', good);
+  assert.equal(page.status, 200);
+  assert.equal(page.headers.get('cache-control'), 'no-store');
+  const overview = await open('/admin/api/overview', good);
+  assert.equal(overview.status, 200);
+  assert.deepEqual((await overview.json()).messages, []);
+  console.log('ok   admin: refused without a token, accepted with the local issuer');
 } finally {
   process.kill(-dev.pid, 'SIGTERM');
+  access.close();
   rmSync(state, { recursive: true, force: true });
 }

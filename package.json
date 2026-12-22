@@ -22,6 +22,7 @@
   "dependencies": {
     "@base-ui-components/react": "^1.0.0-beta.6",
     "@base-ui/react": "^1.9.0",
+    "@ringosec/desk": "*",
     "@ringosec/feedback": "*",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { RoadmapVotes } from '@ringosec/feedback/board';
 import { Container } from '@/components/ui/container';
 import { PageIntro } from '@/components/portal-header';
 import { steps } from '@/content/roadmap';
@@ -31,6 +32,7 @@ export default function Roadmap() {
           </section>
         ))}
       </div>
+      <RoadmapVotes />
     </Container>
   );
 }

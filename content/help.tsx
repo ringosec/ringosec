@@ -61,6 +61,8 @@ steps:
     body: <>
       <p>The scan runs on your own GitHub Actions runner, and your code never leaves it.</p>
       <p>On a private repo, the Action may ask <code>ringosec.com/api/entitlement</code> whether the organization has the Team plan. That request sends only the organization name. On a public repo it is never made.</p>
+      <p>This website stores what you send it. A <a href="/feedback">feedback</a> post keeps its type, title and details, and is public once we approve it; voting sets one cookie with a random id. A <a href="/support">support</a> message keeps your email address and the message, so we can reply. The answer under a help article keeps the page, your choice and your comment.</p>
+      <p>We don&apos;t store your IP address with any of them; it is only used to limit how often one visitor can send.</p>
     </>,
   },
   {

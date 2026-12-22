@@ -3,7 +3,7 @@ import { usePathname } from 'next/navigation';
 import { Container } from '@/components/ui/container';
 import { MarkDark } from '@/components/mark';
 
-const TABS = [['/help', 'Help'], ['/roadmap', 'Roadmap'], ['/changelog', 'Changelog'], ['/feedback', 'Feedback'], ['/status', 'Status']];
+const TABS = [['/help', 'Help'], ['/roadmap', 'Roadmap'], ['/changelog', 'Changelog'], ['/feedback', 'Feedback'], ['/support', 'Support'], ['/status', 'Status']];
 
 /** One header for every support page, so they read as one place. */
 export function PortalHeader() {

@@ -15,10 +15,16 @@
 // GET  /api/status                       -> { checked, components, incidents } for ringosec.com/status
 // /api/feedback  the feedback board: packages/feedback/api.mjs
 // Manage billing is Stripe's Customer Portal login page: a plain link on the site, no route here.
+// POST /api/support, /api/survey      support messages and help-article answers: packages/desk/api.mjs
+// /admin, /admin/api/*                the private page, behind Cloudflare Access: packages/desk/admin.mjs
+// Alerts (packages/desk/notify.mjs)   email the owner about new messages, posts and outages; off until EMAIL + ALERT_TO.
 // /ingest/*  PostHog reverse proxy: same-origin, so blockers that drop *.posthog.com don't drop our funnel.
 
 // By path, not package name: check-claims and check-cache import this file in CI without an install.
 import { feedback } from './packages/feedback/api.mjs';
+import { admin } from './packages/desk/admin.mjs';
+import { desk } from './packages/desk/api.mjs';
+import { notify } from './packages/desk/notify.mjs';
 
 const ORG = /^[a-z\d](?:[a-z\d]|-(?=[a-z\d])){0,38}$/; // GitHub org/user name rules
 
@@ -116,17 +122,21 @@ export async function probe(env, now = new Date().toISOString()) {
   const rows = (await env.DB.prepare('SELECT name, ok FROM components').all()).results;
   const was = Object.fromEntries(rows.map((r) => [r.name, !!r.ok]));
   const writes = [];
+  const alerts = [];
   for (const [name, check] of Object.entries(probes)) {
     let error = '';
     try { await check(env); } catch (e) { error = String(e.message).slice(0, 200); }
     const ok = !error;
     if (was[name] === ok) { writes.push(env.DB.prepare('UPDATE components SET checked = ? WHERE name = ?').bind(now, name)); continue; }
+    // A component seen for the first time and healthy is not news.
+    if (was[name] !== undefined || !ok) alerts.push(`${name} ${ok ? 'recovered' : 'is down'}`);
     writes.push(env.DB.prepare('INSERT OR REPLACE INTO components (name, ok, since, checked) VALUES (?, ?, ?, ?)').bind(name, ok ? 1 : 0, now, now));
     writes.push(ok
       ? env.DB.prepare('UPDATE incidents SET resolved = ? WHERE component = ? AND resolved IS NULL').bind(now, name)
       : env.DB.prepare('INSERT INTO incidents (component, started, detail) VALUES (?, ?, ?)').bind(name, now, error));
   }
   await env.DB.batch(writes);
+  await Promise.all(alerts.map((subject) => notify(env, subject)));
 }
 
 export async function status(env) {
@@ -144,10 +154,23 @@ export default {
     ctx.waitUntil(probe(env));
   },
 
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
     if (url.pathname.startsWith('/ingest/')) return ingest(request, url);
-    if (/^\/api\/feedback(\/|$)/.test(url.pathname)) return feedback(request, env, human);
+    if (/^\/api\/feedback(\/|$)/.test(url.pathname)) {
+      const response = await feedback(request, env, human);
+      // Only a new post answers 201; votes use PUT and DELETE.
+      if (response.status === 201) {
+        // The first ten waiting are worth an email; more than that is a flood, and the page shows it.
+        const sent = env.DB.prepare("SELECT COUNT(*) AS n FROM feedback_posts WHERE status = 'pending'").bind().first()
+          .then(({ n }) => n <= 10 && notify(env, 'New feedback post waiting for review'))
+          .catch((error) => console.error('alert not sent:', error?.message));
+        if (ctx?.waitUntil) ctx.waitUntil(sent); else await sent;
+      }
+      return response;
+    }
+    if (url.pathname === '/api/support' || url.pathname === '/api/survey') return desk(request, env, human, ctx);
+    if (/^\/admin([./]|$)/.test(url.pathname)) return admin(request, env);
     try {
       if (url.pathname === '/api/checkout' && request.method === 'POST') {
         const form = await request.formData();
