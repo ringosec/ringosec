@@ -140,11 +140,11 @@ export default function Page() {
           cols={2}
           id="pricing"
           className="scroll-mt-20 py-section-comfortable"
-          title="Free today. Team is coming."
+          title="Free."
           lead="Nothing to buy yet."
           tiers={[
             { name: 'Free', price: '$0', description: 'The GitHub Action, as it works today.', features: ['JavaScript and TypeScript scan', 'MCP tool handler rules', 'Findings on the pull request line', 'SARIF report'], cta: <a href={SCAN_URL} data-event="install_clicked" className={`${btnGhost} xs:w-full`}>Get started</a> },
-            { name: 'Team', price: '$15', description: 'Planned price per private repo, per month, plus tax. Not on sale yet.', features: ['One grouped fix PR a week', 'Proof with every fix', 'Monthly report'], cta: <Badge live={false} /> },
+            { name: 'Weekly fix PR', price: '$0', description: 'Public and private repos. Not released yet.', features: ['One grouped fix PR a week', 'Your tests run before the PR opens'], cta: <Badge live={false} /> },
           ]}
         />
       }
