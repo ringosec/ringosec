@@ -1,0 +1,425 @@
+{
+  "data": {
+    "repository": {
+      "issues": {
+        "pageInfo": {
+          "hasNextPage": false
+        },
+        "nodes": [
+          {
+            "number": 1,
+            "title": "Oldest, lowest priority",
+            "url": "https://github.com/ringosec/ringosec/issues/1",
+            "body": "Goal: example 1\nProof: npm test\nRepo: ringosec/ringosec",
+            "createdAt": "2026-01-01T09:00:00Z",
+            "author": {
+              "login": "ofri-peretz"
+            },
+            "labels": {
+              "nodes": [
+                {
+                  "name": "ready"
+                },
+                {
+                  "name": "P3"
+                }
+              ]
+            },
+            "assignees": {
+              "nodes": []
+            },
+            "blockedBy": {
+              "totalCount": 0,
+              "nodes": []
+            },
+            "blocking": {
+              "nodes": [
+                {
+                  "state": "OPEN"
+                },
+                {
+                  "state": "OPEN"
+                },
+                {
+                  "state": "OPEN"
+                }
+              ]
+            }
+          },
+          {
+            "number": 2,
+            "title": "Opened by an outsider",
+            "url": "https://github.com/ringosec/ringosec/issues/2",
+            "body": "Goal: example 2\nProof: npm test\nRepo: ringosec/ringosec",
+            "createdAt": "2026-01-02T09:00:00Z",
+            "author": {
+              "login": "outsider"
+            },
+            "labels": {
+              "nodes": [
+                {
+                  "name": "ready"
+                },
+                {
+                  "name": "P0"
+                }
+              ]
+            },
+            "assignees": {
+              "nodes": []
+            },
+            "blockedBy": {
+              "totalCount": 0,
+              "nodes": []
+            },
+            "blocking": {
+              "nodes": []
+            }
+          },
+          {
+            "number": 3,
+            "title": "Not labelled ready",
+            "url": "https://github.com/ringosec/ringosec/issues/3",
+            "body": "Goal: example 3\nProof: npm test\nRepo: ringosec/ringosec",
+            "createdAt": "2026-01-03T09:00:00Z",
+            "author": {
+              "login": "ofri-peretz"
+            },
+            "labels": {
+              "nodes": [
+                {
+                  "name": "P0"
+                }
+              ]
+            },
+            "assignees": {
+              "nodes": []
+            },
+            "blockedBy": {
+              "totalCount": 0,
+              "nodes": []
+            },
+            "blocking": {
+              "nodes": []
+            }
+          },
+          {
+            "number": 4,
+            "title": "One blocker still open",
+            "url": "https://github.com/ringosec/ringosec/issues/4",
+            "body": "Goal: example 4\nProof: npm test\nRepo: ringosec/ringosec",
+            "createdAt": "2026-01-04T09:00:00Z",
+            "author": {
+              "login": "ofri-peretz"
+            },
+            "labels": {
+              "nodes": [
+                {
+                  "name": "ready"
+                },
+                {
+                  "name": "P0"
+                }
+              ]
+            },
+            "assignees": {
+              "nodes": []
+            },
+            "blockedBy": {
+              "totalCount": 2,
+              "nodes": [
+                {
+                  "state": "CLOSED"
+                },
+                {
+                  "state": "OPEN"
+                }
+              ]
+            },
+            "blocking": {
+              "nodes": []
+            }
+          },
+          {
+            "number": 5,
+            "title": "Already claimed",
+            "url": "https://github.com/ringosec/ringosec/issues/5",
+            "body": "Goal: example 5\nProof: npm test\nRepo: ringosec/ringosec",
+            "createdAt": "2026-01-05T09:00:00Z",
+            "author": {
+              "login": "ofri-peretz"
+            },
+            "labels": {
+              "nodes": [
+                {
+                  "name": "ready"
+                },
+                {
+                  "name": "P0"
+                }
+              ]
+            },
+            "assignees": {
+              "nodes": [
+                {
+                  "login": "ofri-peretz"
+                }
+              ]
+            },
+            "blockedBy": {
+              "totalCount": 0,
+              "nodes": []
+            },
+            "blocking": {
+              "nodes": []
+            }
+          },
+          {
+            "number": 6,
+            "title": "Waits on a human",
+            "url": "https://github.com/ringosec/ringosec/issues/6",
+            "body": "Goal: example 6\nProof: npm test\nRepo: ringosec/ringosec",
+            "createdAt": "2026-01-06T09:00:00Z",
+            "author": {
+              "login": "ofri-peretz"
+            },
+            "labels": {
+              "nodes": [
+                {
+                  "name": "ready"
+                },
+                {
+                  "name": "P0"
+                },
+                {
+                  "name": "needs-ofri"
+                }
+              ]
+            },
+            "assignees": {
+              "nodes": []
+            },
+            "blockedBy": {
+              "totalCount": 0,
+              "nodes": []
+            },
+            "blocking": {
+              "nodes": []
+            }
+          },
+          {
+            "number": 7,
+            "title": "P1 that unblocks one open issue",
+            "url": "https://github.com/ringosec/ringosec/issues/7",
+            "body": "Goal: example 7\nProof: npm test\nRepo: ringosec/ringosec",
+            "createdAt": "2026-01-07T09:00:00Z",
+            "author": {
+              "login": "ofri-peretz"
+            },
+            "labels": {
+              "nodes": [
+                {
+                  "name": "ready"
+                },
+                {
+                  "name": "P1"
+                }
+              ]
+            },
+            "assignees": {
+              "nodes": []
+            },
+            "blockedBy": {
+              "totalCount": 0,
+              "nodes": []
+            },
+            "blocking": {
+              "nodes": [
+                {
+                  "state": "OPEN"
+                },
+                {
+                  "state": "CLOSED"
+                },
+                {
+                  "state": "CLOSED"
+                }
+              ]
+            }
+          },
+          {
+            "number": 9,
+            "title": "P1 that unblocks two, newer",
+            "url": "https://github.com/ringosec/ringosec/issues/9",
+            "body": "Goal: example 9\nProof: npm test\nRepo: ringosec/ringosec",
+            "createdAt": "2026-01-09T09:00:00Z",
+            "author": {
+              "login": "ofri-peretz"
+            },
+            "labels": {
+              "nodes": [
+                {
+                  "name": "ready"
+                },
+                {
+                  "name": "P1"
+                }
+              ]
+            },
+            "assignees": {
+              "nodes": []
+            },
+            "blockedBy": {
+              "totalCount": 0,
+              "nodes": []
+            },
+            "blocking": {
+              "nodes": [
+                {
+                  "state": "OPEN"
+                },
+                {
+                  "state": "OPEN"
+                }
+              ]
+            }
+          },
+          {
+            "number": 8,
+            "title": "P1 that unblocks two, older",
+            "url": "https://github.com/ringosec/ringosec/issues/8",
+            "body": "Goal: example 8\nProof: npm test\nRepo: ringosec/ringosec",
+            "createdAt": "2026-01-08T09:00:00Z",
+            "author": {
+              "login": "ofri-peretz"
+            },
+            "labels": {
+              "nodes": [
+                {
+                  "name": "ready"
+                },
+                {
+                  "name": "P1"
+                }
+              ]
+            },
+            "assignees": {
+              "nodes": []
+            },
+            "blockedBy": {
+              "totalCount": 1,
+              "nodes": [
+                {
+                  "state": "CLOSED"
+                }
+              ]
+            },
+            "blocking": {
+              "nodes": [
+                {
+                  "state": "OPEN"
+                },
+                {
+                  "state": "OPEN"
+                }
+              ]
+            }
+          },
+          {
+            "number": 10,
+            "title": "P2",
+            "url": "https://github.com/ringosec/ringosec/issues/10",
+            "body": "Goal: example 10\nProof: npm test\nRepo: ringosec/ringosec",
+            "createdAt": "2026-01-10T09:00:00Z",
+            "author": {
+              "login": "ofri-peretz"
+            },
+            "labels": {
+              "nodes": [
+                {
+                  "name": "ready"
+                },
+                {
+                  "name": "P2"
+                }
+              ]
+            },
+            "assignees": {
+              "nodes": []
+            },
+            "blockedBy": {
+              "totalCount": 0,
+              "nodes": []
+            },
+            "blocking": {
+              "nodes": []
+            }
+          }
+        ]
+      }
+    },
+    "search": {
+      "pageInfo": {
+        "hasNextPage": false
+      },
+      "nodes": [
+        {
+          "number": 20,
+          "title": "Example PR 20",
+          "url": "https://github.com/ringosec/ringosec/pull/20",
+          "createdAt": "2026-01-20T09:00:00Z",
+          "headRefName": "roadmap/11-example",
+          "mergeable": "MERGEABLE",
+          "author": {
+            "login": "ofri-peretz"
+          },
+          "repository": {
+            "nameWithOwner": "ringosec/ringosec"
+          },
+          "labels": {
+            "nodes": []
+          },
+          "commits": {
+            "nodes": [
+              {
+                "commit": {
+                  "statusCheckRollup": {
+                    "state": "SUCCESS"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "number": 21,
+          "title": "Example PR 21",
+          "url": "https://github.com/ringosec/ringosec/pull/21",
+          "createdAt": "2026-01-21T09:00:00Z",
+          "headRefName": "feat/by-hand",
+          "mergeable": "MERGEABLE",
+          "author": {
+            "login": "ofri-peretz"
+          },
+          "repository": {
+            "nameWithOwner": "ringosec/ringosec"
+          },
+          "labels": {
+            "nodes": []
+          },
+          "commits": {
+            "nodes": [
+              {
+                "commit": {
+                  "statusCheckRollup": {
+                    "state": "SUCCESS"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

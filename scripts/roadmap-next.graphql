@@ -1,0 +1,28 @@
+# The one GitHub read of the roadmap loop. Its result goes to scripts/roadmap-next.mjs.
+{
+  repository(owner: "ringosec", name: "ringosec") {
+    issues(first: 100, states: OPEN, labels: ["ready"], orderBy: { field: CREATED_AT, direction: ASC }) {
+      pageInfo { hasNextPage }
+      nodes {
+        number title url body createdAt
+        author { login }
+        labels(first: 100) { nodes { name } }
+        assignees(first: 1) { nodes { login } }
+        blockedBy(first: 50) { totalCount nodes { state } }
+        blocking(first: 50) { nodes { state } }
+      }
+    }
+  }
+  search(type: ISSUE, first: 100, query: "org:ringosec is:pr is:open author:ofri-peretz sort:created-asc") {
+    pageInfo { hasNextPage }
+    nodes {
+      ... on PullRequest {
+        number title url createdAt headRefName mergeable
+        author { login }
+        repository { nameWithOwner }
+        labels(first: 100) { nodes { name } }
+        commits(last: 1) { nodes { commit { statusCheckRollup { state } } } }
+      }
+    }
+  }
+}
