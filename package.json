@@ -4,14 +4,14 @@
   "type": "module",
   "scripts": {
     "dev": "next dev --port 3010",
-    "build": "next build",
+    "build": "node scripts/check-interlace.mjs && node scripts/check-claims.mjs && next build",
     "start": "next start",
+    "check:interlace": "node scripts/check-interlace.mjs",
     "check:entitlement": "node scripts/check-entitlement.mjs",
     "check:claims": "node scripts/check-claims.mjs",
     "check:posthog": "node scripts/check-posthog.mjs"
   },
   "dependencies": {
-    "@base-ui-components/react": "^1.0.0-beta.6",
     "@base-ui/react": "^1.9.0",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",

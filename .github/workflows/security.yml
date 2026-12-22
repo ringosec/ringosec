@@ -29,6 +29,7 @@ jobs:
           node-version: 22
       - run: node scripts/check-posthog.mjs
       - run: node scripts/check-claims.mjs
+      - run: node --test scripts/check-claims.test.mjs
   scorecard:
     if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
