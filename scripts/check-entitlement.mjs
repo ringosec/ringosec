@@ -31,7 +31,7 @@ const api = async (path, params) => {
 const SUBSCRIBED = F.subscribedOrg, UNSUBSCRIBED = F.unsubscribedOrg, REPOS = F.subscribedRepos;
 const price = (await api(`prices?lookup_keys[]=${F.priceLookupKey}&active=true`)).data[0];
 assert.ok(price, 'no active price with lookup_key ringosec_team_monthly');
-const env = { STRIPE_SECRET_KEY: key, STRIPE_PRICE: price.id };
+const env = { STRIPE_SECRET_KEY: key, STRIPE_PRICE: price.id, TEAM_ON_SALE: 'true' }; // the sandbox check opens checkout even while the site keeps it paused
 
 // Find-or-create the subscribed fixture (kept between runs: Stripe Search lags new objects ~1 min).
 const has = await api(`customers/search?${new URLSearchParams({ query: `metadata['github_org']:'${SUBSCRIBED}'` })}`);
