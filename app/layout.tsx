@@ -11,9 +11,9 @@ const POSTHOG_KEY = process.env.NEXT_PUBLIC_POSTHOG_KEY ?? '';
 const FUNNEL = `document.addEventListener('submit',function(e){var f=e.target;if(f.action&&f.action.endsWith('/api/checkout'))posthog.capture('subscribe_clicked',{org:f.org&&f.org.value,repos:f.repos&&Number(f.repos.value)},{transport:'sendBeacon'})});document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-event]');if(a)posthog.capture(a.dataset.event,{href:a.href},{transport:'sendBeacon'})});var o=new URLSearchParams(location.search).get('subscribed');if(o){posthog.group('organization',o);posthog.capture('checkout_completed',{org:o});history.replaceState(null,'',location.pathname+location.hash)}`;
 
 export const metadata: Metadata = {
-  title: 'Ringo Security: keep the code you didn’t write safe and current',
+  title: 'Ringo Security: catch unsafe code before it merges',
   description:
-    'Ringo finds the dependency, MCP server and skill risks your code actually reaches, and sends one grouped fix PR a week.',
+    'A GitHub Action that finds injection, eval and unsafe MCP tool handlers in JavaScript and TypeScript, and marks the line in your pull request.',
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

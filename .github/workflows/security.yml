@@ -28,6 +28,8 @@ jobs:
         with:
           node-version: 22
       - run: node scripts/check-posthog.mjs
+      - run: node scripts/check-claims.mjs
+      - run: node scripts/check-cache.mjs
   scorecard:
     if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
@@ -43,7 +45,7 @@ jobs:
           results_file: scorecard.sarif
           results_format: sarif
           publish_results: true
-      - uses: github/codeql-action/upload-sarif@819595899d1cfe1cc8699600736abce75d59edb3 # v4.39.6
+      - uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
         with:
           sarif_file: scorecard.sarif
   ringosec:

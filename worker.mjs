@@ -9,6 +9,7 @@
 //   Turnstile    on checkout, only when TURNSTILE_SECRET is set (see TESTING.md for test keys).
 //
 // POST /api/checkout  form: org, repos  -> 303 to Stripe Checkout (Team plan, quantity = private repos)
+//                     503 until TEAM_ON_SALE=true
 // GET  /api/entitlement?org=<github-org> -> { org, active, repos }
 // GET  /api/status                       -> { checked, components, incidents } for ringosec.com/status
 // Manage billing is Stripe's Customer Portal login page: a plain link on the site, no route here.
@@ -77,6 +78,8 @@ export async function checkout(env, url, form) {
   if (!ORG.test(org) || !Number.isInteger(repos) || repos < 1 || repos > 1000) {
     return new Response('Enter your GitHub organization and the number of private repos (1 to 1000).', { status: 400 });
   }
+  // Nothing Team promises is built yet, so nothing is sold. Set TEAM_ON_SALE=true when it ships.
+  if (env.TEAM_ON_SALE !== 'true') return new Response('The Team plan is not on sale yet.', { status: 503 });
   const session = await stripe(env, 'checkout/sessions', {
     mode: 'subscription',
     'line_items[0][price]': env.STRIPE_PRICE,
