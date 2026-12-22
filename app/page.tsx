@@ -7,16 +7,8 @@ import { Container } from '@/components/ui/container';
 import { Typography } from '@/components/ui/typography';
 import { MarkDark } from '@/components/mark';
 import { CopyCommand } from '@/components/copy-command';
-import { ArrowRight, GitPullRequest, Radar, ScanSearch, ShieldCheck } from 'lucide-react';
-
-// ponytail: content inline; move to content/ when a second page needs it.
-// Only what ringosec/scan does today is "Works today". scripts/check-claims.mjs holds the page to it.
-const steps = [
-  { icon: <ScanSearch className="size-5" />, title: 'Scan the code', live: true, body: 'Injection, eval and unsafe MCP tool handlers in your JavaScript and TypeScript, marked on the line in the pull request.' },
-  { icon: <Radar className="size-5" />, title: 'Keep what is reached', live: false, body: 'Dependency advisories, cut down to the ones your code actually calls.' },
-  { icon: <GitPullRequest className="size-5" />, title: 'One fix PR a week', live: false, body: 'Reached risks grouped into one pull request instead of forty.' },
-  { icon: <ShieldCheck className="size-5" />, title: 'Prove it', live: false, body: 'Each fix with the call path it closes and the test that shows it holds.' },
-];
+import { steps } from '@/content/roadmap';
+import { ArrowRight } from 'lucide-react';
 
 const proof = [
   { k: 'Deterministic', v: 'Same code, same verdict. Rerun it and diff it.' },
@@ -164,7 +156,7 @@ export default function Page() {
         groups: [
           { title: 'Product', links: [{ href: '#how', label: 'How it works' }, { href: '#agents', label: 'Agents' }, { href: '#pricing', label: 'Pricing' }] },
           { title: 'Company', links: [{ href: 'https://github.com/ringosec', label: 'GitHub', external: true }, { href: 'https://github.com/ringosec/ringosec/blob/main/SECURITY.md', label: 'Security', external: true }] },
-          { title: 'Support', links: [{ href: '/help', label: 'Help' }, { href: 'https://github.com/ringosec/scan/issues', label: 'Feedback', external: true }, { href: 'https://github.com/ringosec/scan/releases', label: 'Changelog', external: true }, { href: '/status', label: 'Status' }] },
+          { title: 'Support', links: [{ href: '/help', label: 'Help' }, { href: '/feedback', label: 'Feedback' }, { href: '/roadmap', label: 'Roadmap' }, { href: '/changelog', label: 'Changelog' }, { href: '/status', label: 'Status' }] },
         ],
         copyright: `© ${new Date().getFullYear()} Ringo Security`,
       }}

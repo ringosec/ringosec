@@ -1,0 +1,51 @@
+// Runs worker.mjs under `wrangler dev` (local D1 + KV, no Cloudflare login) and checks each free service:
+//   Cron Trigger -> D1 status rows -> /api/status;  KV entitlement cache;  Turnstile rejects a failed token.
+// Needs the Stripe sandbox key (keychain or STRIPE_SECRET_KEY, test mode only) and a built ./out.
+//   npm run check:cloudflare
+import assert from 'node:assert/strict';
+import { execFileSync, spawn } from 'node:child_process';
+import { mkdtempSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+
+const key = process.env.STRIPE_SECRET_KEY
+  || execFileSync('security', ['find-generic-password', '-s', 'ringosec-stripe-sandbox', '-a', 'STRIPE_SECRET_KEY', '-w'], { encoding: 'utf8' }).trim();
+assert.match(key, /^(sk|rk)_test_/, 'no sandbox key: security add-generic-password -s ringosec-stripe-sandbox -a STRIPE_SECRET_KEY -w');
+
+const port = 8799;
+const base = `http://127.0.0.1:${port}`;
+const state = mkdtempSync(join(tmpdir(), 'ringosec-wrangler-'));
+const wrangler = ['--yes', 'wrangler@4'];
+const run = (args) => execFileSync('npx', [...wrangler, ...args], { stdio: 'inherit' });
+
+// Turnstile's documented always-fail test secret: checkout must answer 403.
+const env = { ...process.env, CLOUDFLARE_INCLUDE_PROCESS_ENV: 'true', STRIPE_SECRET_KEY: key, TURNSTILE_SECRET: '2x0000000000000000000000000000000AA' };
+run(['d1', 'migrations', 'apply', 'DB', '--local', '--persist-to', state]);
+const dev = spawn('npx', [...wrangler, 'dev', '--local', '--port', String(port), '--persist-to', state], { env, stdio: 'ignore', detached: true });
+try {
+  for (let i = 0; ; i++) {
+    try { await fetch(base); break; } catch { assert(i < 120, 'wrangler dev did not start'); await new Promise((r) => setTimeout(r, 500)); }
+  }
+
+  // Cron Trigger -> D1 -> /api/status
+  assert.equal((await fetch(`${base}/cdn-cgi/handler/scheduled?cron=*/15+*+*+*+*`)).status, 200);
+  const status = await (await fetch(`${base}/api/status`)).json();
+  for (const name of ['site', 'entitlement', 'checkout']) assert.equal(status.components[name]?.ok, true, `${name}: ${JSON.stringify(status)}`);
+  assert.ok(status.checked, 'checked is set');
+  console.log('ok   cron probe -> D1 -> /api/status');
+
+  // KV: the second answer comes from the cache, identical to the first.
+  const ent = () => fetch(`${base}/api/entitlement?org=ringosec-status-probe`).then((r) => r.json());
+  const first = await ent();
+  assert.equal(first.active, false);
+  assert.deepEqual(await ent(), first);
+  console.log('ok   entitlement via KV cache');
+
+  // Turnstile
+  const res = await fetch(`${base}/api/checkout`, { method: 'POST', body: new URLSearchParams({ org: 'acme', repos: '1' }), redirect: 'manual' });
+  assert.equal(res.status, 403, `checkout with a failed Turnstile token answered ${res.status}`);
+  console.log('ok   turnstile blocks a failed token');
+} finally {
+  process.kill(-dev.pid, 'SIGTERM');
+  rmSync(state, { recursive: true, force: true });
+}
