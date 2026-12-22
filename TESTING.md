@@ -59,8 +59,8 @@ steps, the status Stripe should reach, and whether that org should be entitled.
 
 - **GitHub App sign-in (app 6258062):** no check until the App's private key is stored as a repo secret.
 - **WorkOS:** planned, not built.
-- **Cloudflare Access:** the real application, team URL and audience are only proven by signing in to `/admin` in production.
-- **Email Routing:** no real alert is sent by any check; the `EMAIL` binding stays commented out in `wrangler.jsonc` until it is set up.
+- **Cloudflare Access:** the application is live and `/admin` redirects to its sign-in, but a full sign-in is only proven in production, once the admin page is deployed.
+- **Alert emails:** a real email from `alerts@ringosec.com` was delivered through the API on 2026-12-22. No check sends one through the Worker's `EMAIL` binding.
 - **Support, survey and admin UI:** no automated browser check.
 - **Turnstile on these forms:** none of the feedback, support or survey forms renders a widget, so setting `TURNSTILE_SECRET` would refuse all three.
 
