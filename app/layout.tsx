@@ -11,6 +11,9 @@ const POSTHOG_KEY = process.env.NEXT_PUBLIC_POSTHOG_KEY ?? '';
 const FUNNEL = `document.addEventListener('submit',function(e){var f=e.target;if(f.action&&f.action.endsWith('/api/checkout'))posthog.capture('subscribe_clicked',{org:f.org&&f.org.value,repos:f.repos&&Number(f.repos.value)},{transport:'sendBeacon'})});document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-event]');if(a)posthog.capture(a.dataset.event,{href:a.href},{transport:'sendBeacon'})});var o=new URLSearchParams(location.search).get('subscribed');if(o){posthog.group('organization',o);posthog.capture('checkout_completed',{org:o});history.replaceState(null,'',location.pathname+location.hash)}`;
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://ringosec.com'),
+  openGraph: { images: ['/og.png'] },
+  twitter: { card: 'summary_large_image' },
   title: 'Ringo Security: catch unsafe code before it merges',
   description:
     'A GitHub Action that finds injection, eval and unsafe MCP tool handlers in JavaScript and TypeScript, and marks the line in your pull request.',
@@ -19,6 +22,9 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className="dark" data-scheme="dark">
+      <head>
+        <link rel="alternate" type="application/rss+xml" title="Ringo Security" href="/blog/rss.xml" />
+      </head>
       <body className="bg-background text-foreground antialiased">
         {children}
         {POSTHOG_KEY && (
