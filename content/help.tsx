@@ -57,10 +57,10 @@ steps:
   {
     slug: 'privacy', category: 'Security and privacy', title: 'What leaves your runner',
     summary: 'Your code does not.',
-    keywords: 'data upload private repo entitlement organization name network telemetry',
+    keywords: 'data upload private repo network telemetry',
     body: <>
       <p>The scan runs on your own GitHub Actions runner, and your code never leaves it.</p>
-      <p>On a private repo, the Action may ask <code>ringosec.com/api/entitlement</code> whether the organization has the Team plan. That request sends only the organization name. On a public repo it is never made.</p>
+      <p>It sends nothing to Ringo, on public or private repos.</p>
     </>,
   },
   {
@@ -74,11 +74,10 @@ steps:
   },
   {
     slug: 'pricing', category: 'Plans', title: 'Pricing',
-    summary: 'Free today. Team is planned.',
-    keywords: 'cost price billing team plan private repo tax buy subscription',
+    summary: 'Free, on public and private repos.',
+    keywords: 'cost price billing plan private repo buy subscription',
     body: <>
-      <p>The scan is free today. The Team plan is coming: the planned price is $15 per private repo per month, plus tax, and it is not on sale yet. See <a href="/#pricing">pricing</a>.</p>
-      <p>On a private repo, the scan runs with or without the Team plan.</p>
+      <p>Ringo is free on public and private repos. Nothing is on sale.</p>
     </>,
   },
 ];
