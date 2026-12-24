@@ -6,6 +6,11 @@ on:
     - cron: '0 7,19 * * *'
       timezone: America/New_York
   workflow_dispatch:
+    inputs:
+      only_changed:
+        description: 'Skip the deploy if nothing the site is built from changed. The 07:00/19:00 starter sets this.'
+        type: boolean
+        default: false
 permissions:
   contents: read
 concurrency: deploy
@@ -26,12 +31,12 @@ jobs:
       - id: diff
         env:
           GH_TOKEN: ${{ github.token }}
-          EVENT: ${{ github.event_name }}
+          ONLY_CHANGED: ${{ github.event_name == 'schedule' || inputs.only_changed }}
         run: |
           # The last green run either deployed its commit or found nothing to deploy up to it.
           last=$(gh run list --workflow deploy.yml --branch main --status success --limit 1 --json headSha --jq '.[0].headSha')
           site=true # by hand, or when the last commit is unknown (git diff then fails), deploy
-          if [ "$EVENT" = schedule ] && git diff --quiet "$last" HEAD -- . ':!.github' ':!.claude' ':!brand' ':!scripts' ':!*.md'; then site=false; fi
+          if [ "$ONLY_CHANGED" = true ] && git diff --quiet "$last" HEAD -- . ':!.github' ':!.claude' ':!brand' ':!scripts' ':!*.md'; then site=false; fi
           echo "Last release: $last, deploy: $site" | tee -a "$GITHUB_STEP_SUMMARY"
           echo "site=$site" >> "$GITHUB_OUTPUT"
   site:
