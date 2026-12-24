@@ -55,12 +55,30 @@ steps:
     </>,
   },
   {
-    slug: 'privacy', category: 'Security and privacy', title: 'What leaves your runner',
-    summary: 'Your code does not.',
-    keywords: 'data upload private repo network telemetry',
+    slug: 'weekly-fix', category: 'Get started', title: 'Set up the weekly fix PR',
+    summary: 'One workflow file and one repository setting.',
+    keywords: 'dependency upgrade advisory osv npm audit dry run schedule pull request permission',
     body: <>
-      <p>The scan runs on your own GitHub Actions runner, and your code never leaves it.</p>
-      <p>It sends nothing to Ringo, on public or private repos.</p>
+      <p>Once a week it upgrades npm packages that have known advisories, runs your tests, and opens one pull request only if they pass.</p>
+      <ol>
+        <li>Copy the workflow from <a href="https://github.com/ringosec/scan#weekly-fix-pr">the scan README</a> into <code>.github/workflows/ringosec-fix.yml</code>.</li>
+        <li>In your repository, open <strong>Settings &gt; Actions &gt; General &gt; Workflow permissions</strong> and turn on <strong>Allow GitHub Actions to create and approve pull requests</strong>.</li>
+        <li>Try a dry run first: on the <strong>Actions</strong> tab, choose <strong>ringosec fix</strong>, then <strong>Run workflow</strong> with <strong>dry-run</strong> ticked. It shows the pull request text and opens nothing.</li>
+      </ol>
+      <p>It needs a <code>package-lock.json</code> with lockfileVersion 2 or 3. It makes no major upgrades, and takes at most 5 packages at a time. CI on the pull request waits until someone clicks <strong>Approve workflows to run</strong>.</p>
+    </>,
+  },
+  {
+    slug: 'privacy', category: 'Security and privacy', title: 'What leaves your runner',
+    summary: 'Package names and versions, for the weekly fix PR only.',
+    keywords: 'data upload private repo network telemetry osv npm registry',
+    body: <>
+      <p>The scan and the weekly fix PR run on your own GitHub Actions runner. We never send your source code anywhere, on public or private repos.</p>
+      <ul>
+        <li>The scan sends nothing.</li>
+        <li>The weekly fix PR sends package names and versions to <code>api.osv.dev</code> and the npm registry.</li>
+      </ul>
+      <p>The weekly fix runs your tests next to the code of the new package versions. A hostile package could read your source during that job and send it out. That job gets no secrets.</p>
       <p>This website stores what you send it. A <a href="/feedback">feedback</a> post keeps its type, title and details, and is public once we approve it; voting sets one cookie with a random id. A <a href="/support">support</a> message keeps your email address and the message, so we can reply. The answer under a help article keeps the page, your choice and your comment.</p>
       <p>We don&apos;t store your IP address with any of them; it is only used to limit how often one visitor can send.</p>
     </>,

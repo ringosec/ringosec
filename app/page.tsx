@@ -102,7 +102,7 @@ export default function Page() {
             className="scroll-mt-20 py-section-comfortable"
             cols={4}
             title="What it does, and what comes next"
-            lead="The scan works today. The rest is being built."
+            lead="The scan and the weekly fix PR work today. The rest is being built."
             features={steps.map((s) => ({
               icon: s.icon,
               title: s.title,
@@ -136,7 +136,7 @@ export default function Page() {
           lead="Nothing to buy yet."
           tiers={[
             { name: 'Free', price: '$0', description: 'The GitHub Action, as it works today.', features: ['JavaScript and TypeScript scan', 'MCP tool handler rules', 'Findings on the pull request line', 'SARIF report'], cta: <a href={SCAN_URL} data-event="install_clicked" className={`${btnGhost} xs:w-full`}>Get started</a> },
-            { name: 'Weekly fix PR', price: '$0', description: 'Public and private repos. Not released yet.', features: ['One grouped fix PR a week', 'Your tests run before the PR opens'], cta: <Badge live={false} /> },
+            { name: 'Weekly fix PR', price: '$0', description: 'Public and private repos.', features: ['One grouped fix PR a week', 'Your tests run before the PR opens'], cta: <a href="/help/weekly-fix" className={`${btnGhost} xs:w-full`}>Set it up</a> },
           ]}
         />
       }
