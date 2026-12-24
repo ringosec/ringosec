@@ -1,7 +1,8 @@
 // The site may only offer what a visitor can use today. Each entry goes away when the thing ships.
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 
-const files = ["app/page.tsx", "app/layout.tsx"];
+const files = ["app", "content"].flatMap((dir) =>
+  readdirSync(new URL(`../${dir}`, import.meta.url), { recursive: true }).filter((f) => f.endsWith(".tsx")).map((f) => `${dir}/${f}`));
 const unbuilt = [
   [/npx ringosec/, "the ringosec CLI is not published"],
   [/claude mcp add/, "the MCP server is not published"],

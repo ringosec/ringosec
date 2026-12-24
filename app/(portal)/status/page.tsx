@@ -2,6 +2,8 @@
 // ringosec.com/status: the Interlace StatusTemplate fed with Ringo's own data and theme (app/globals.css).
 // Data: /api/status, which the Worker's Cron Trigger (worker.mjs `probe`) keeps in D1 every 15 minutes.
 import { useEffect, useState } from 'react';
+import { PageIntro } from '@/components/portal-header';
+import { Container } from '@/components/ui/container';
 import { StatusTemplate } from '@/components/ui/templates/status-template';
 
 const SOURCE = '/api/status';
@@ -29,24 +31,25 @@ export default function StatusPage() {
       .then(setData, () => setFailed(true));
   }, []);
 
-  if (failed) return <p role="status" className="mx-auto max-w-2xl px-5 py-16">Could not load the status data.</p>;
+  if (failed) return (
+    <Container size="content" className="py-12 md:py-16" render={<main />}>
+      <PageIntro title="Status"><span role="status">Could not load the status data. Try again in a minute.</span></PageIntro>
+    </Container>
+  );
   if (!data) return <StatusTemplate.Skeleton />;
   return (
-    <>
-      <title>Status · Ringo Security</title>
-      <StatusTemplate
-        description={<a href="/" className="hover:text-foreground">← ringosec.com</a>}
-        components={Object.entries(data.components).map(([id, c]) => ({ id, name: NAMES[id] ?? id, operational: c.ok, since: c.since }))}
-        incidents={data.incidents.map((i) => ({
-          id: i.component + i.started,
-          componentId: i.component,
-          started: i.started,
-          resolved: i.resolved ?? undefined,
-          detail: i.detail,
-        }))}
-        formatTime={when}
-        footer={<>Checked every 15 minutes. Last checked {when(data.checked)}.</>}
-      />
-    </>
+    <StatusTemplate
+      description="Whether the site, the APIs and the Action are working, and past incidents."
+      components={Object.entries(data.components).map(([id, c]) => ({ id, name: NAMES[id] ?? id, operational: c.ok, since: c.since }))}
+      incidents={data.incidents.map((i) => ({
+        id: i.component + i.started,
+        componentId: i.component,
+        started: i.started,
+        resolved: i.resolved ?? undefined,
+        detail: i.detail,
+      }))}
+      formatTime={when}
+      footer={<>Checked every 15 minutes. Last checked {when(data.checked)}.</>}
+    />
   );
 }
