@@ -35,7 +35,7 @@ for (const [name, path, text, want] of [
   ["empty field", "content/blog/a.md", post().replace("title: T", "title:"), /no title/],
   ["approval outside the front matter", "content/blog/a.md", post("\napproved: Ofri 2026-12-23", ""), /needs "approved/],
   ["HTML comment", "content/blog/a.md", post("<!-- note -->"), /HTML comment/],
-  ["unbuilt claim in a post", "content/blog/a.md", post("It opens one fix pull request."), /not built/],
+  ["unbuilt claim in a post", "content/blog/a.md", post("Run npx ringosec."), /not published/],
   ["unbuilt claim on a new page", "app/new/page.tsx", "Why teams trust us", /teams trust/],
 ])
   test(`refuses: ${name}`, () => {
