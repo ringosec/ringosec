@@ -6,8 +6,10 @@
     "dev": "next dev --port 3010",
     "build": "next build",
     "start": "next start",
-    "check:entitlement": "node scripts/check-entitlement.mjs",
+    "check:entitlement": "node scripts/check-entitlement.mjs && node scripts/stripe-scenarios.mjs",
     "check:claims": "node scripts/check-claims.mjs",
+    "check:live": "node scripts/check-live.mjs",
+    "stripe:scenario": "node scripts/stripe-scenarios.mjs",
     "check:posthog": "node scripts/check-posthog.mjs"
   },
   "dependencies": {

@@ -23,8 +23,10 @@ async function stripe(env, path, params) {
 
 export async function entitlement(env, org) {
   // `org` is validated against ORG, so it cannot break out of the quoted search value.
-  const query = `status:'active' AND metadata['github_org']:'${org}'`;
-  const { data } = await stripe(env, `subscriptions/search?${new URLSearchParams({ query })}`);
+  // Search can't mix AND with OR, so filter status here. past_due stays entitled while Stripe retries the card.
+  const query = `metadata['github_org']:'${org}'`;
+  const found = await stripe(env, `subscriptions/search?${new URLSearchParams({ query })}`);
+  const data = found.data.filter((s) => s.status === 'active' || s.status === 'past_due');
   const repos = data.reduce((n, s) => n + s.items.data.reduce((m, i) => m + (i.quantity ?? 0), 0), 0);
   return { org, active: data.length > 0, repos };
 }
@@ -43,7 +45,7 @@ export function ingest(request, url) {
   });
 }
 
-async function checkout(env, url, form) {
+export async function checkout(env, url, form) {
   const org = String(form.get('org') ?? '').trim().toLowerCase();
   const repos = Number(form.get('repos') ?? 1);
   if (!ORG.test(org) || !Number.isInteger(repos) || repos < 1 || repos > 1000) {
