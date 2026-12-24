@@ -10,7 +10,9 @@
     "check:claims": "node scripts/check-claims.mjs",
     "check:live": "node scripts/check-live.mjs",
     "stripe:scenario": "node scripts/stripe-scenarios.mjs",
-    "check:posthog": "node scripts/check-posthog.mjs"
+    "check:cache": "node scripts/check-cache.mjs",
+    "check:posthog": "node scripts/check-posthog.mjs",
+    "check:cloudflare": "node scripts/check-cloudflare.mjs"
   },
   "dependencies": {
     "@base-ui-components/react": "^1.0.0-beta.6",

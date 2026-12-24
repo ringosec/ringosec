@@ -9,6 +9,9 @@
     { "pattern": "www.ringosec.com", "custom_domain": true }
   ],
   "assets": { "directory": "./out", "binding": "ASSETS", "not_found_handling": "404-page", "run_worker_first": ["/api/*", "/ingest/*"] },
+  "triggers": { "crons": ["*/15 * * * *"] },
+  "d1_databases": [{ "binding": "DB", "database_name": "ringosec", "database_id": "1560d2df-83b9-4fec-be57-5a41f81ac7f7", "migrations_dir": "migrations" }],
+  "kv_namespaces": [{ "binding": "CACHE", "id": "546e87fcdf54411187846c700aee072c" }],
   // Stripe sandbox (test mode) Team price. STRIPE_SECRET_KEY is a secret: `npx wrangler secret put STRIPE_SECRET_KEY`.
   "vars": { "STRIPE_PRICE": "price_1UnWTzAUgpoBSfzUX6kQr5u8" }
 }

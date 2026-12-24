@@ -6,6 +6,7 @@ One command per environment. Each exits non-zero on failure and says what to fix
 |---|---|---|---|
 | `npm run check:live` | Production (ringosec.com), or `SITE=<url>` | none | - |
 | `npm run check:entitlement` | Stripe sandbox | `STRIPE_SECRET_KEY` (`sk_test_`/`rk_test_` only) | Local: macOS keychain `ringosec-stripe-sandbox`. CI: repo secret `STRIPE_SANDBOX_KEY` |
+| `npm run check:cloudflare` | Local `wrangler dev` (local D1 + KV, Turnstile always-fail test secret) + Stripe sandbox | `STRIPE_SECRET_KEY` (test only) | Same keychain entry. Proven to fail when the Turnstile check is skipped |
 
 Test data (org names, test card, price lookup key, probe paths) is in [`test/fixtures.json`](./test/fixtures.json).
 Change it there, never inline in a script.
