@@ -9,6 +9,7 @@ import { pathToFileURL } from 'node:url';
 const root = resolve(process.argv[2] ?? new URL('..', import.meta.url).pathname);
 const layout = readFileSync(resolve(root, 'app/layout.tsx'), 'utf8');
 assert.match(layout, /posthog\.init\(.*api_host:'\/ingest'/, 'layout.tsx: posthog.init must use api_host /ingest');
+assert.ok(!/JSON\.stringify\([^)]*\)(?!\.replace\()/.test(layout), 'layout.tsx: a value written into script text must be escaped, or it can close the script tag');
 for (const e of ['subscribe_clicked', 'checkout_completed']) assert.ok(layout.includes(e), `layout.tsx: no ${e} event`);
 assert.ok(readFileSync(resolve(root, 'app/page.tsx'), 'utf8').includes('data-event="install_clicked"'), 'page.tsx: no install_clicked link');
 assert.match(readFileSync(resolve(root, 'wrangler.jsonc'), 'utf8'), /run_worker_first.*"\/ingest\/\*"/, 'wrangler.jsonc: /ingest/* must reach the worker');
