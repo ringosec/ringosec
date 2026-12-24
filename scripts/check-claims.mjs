@@ -7,7 +7,6 @@ const unbuilt = [
   [/npx ringosec/, "the ringosec CLI is not published"],
   [/claude mcp add/, "the MCP server is not published"],
   [/action="\/api\/checkout"/, "Team checkout is paused until the weekly fix PR exists"],
-  [/sends one (grouped )?fix PR a week/, "the weekly fix PR is not built"],
   [/feedback\.ringosec\.com/, "Featurebase was dropped"],
 ];
 
