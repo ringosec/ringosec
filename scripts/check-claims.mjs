@@ -1,5 +1,5 @@
 // The site may only offer what a visitor can use today. Each entry goes away when the thing ships.
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 
 const files = ["app/page.tsx", "app/layout.tsx"];
 const unbuilt = [
@@ -7,7 +7,7 @@ const unbuilt = [
   [/claude mcp add/, "the MCP server is not published"],
   [/action="\/api\/checkout"/, "Team checkout is paused until the weekly fix PR exists"],
   [/sends one (grouped )?fix PR a week/, "the weekly fix PR is not built"],
-  [/feedback\.ringosec\.com/, "Featurebase was dropped"],
+  [/feedback\.ringosec\b/, "Featurebase was dropped"],
 ];
 
 const bad = files.flatMap((f) => {
@@ -16,6 +16,13 @@ const bad = files.flatMap((f) => {
 });
 if (!readFileSync(new URL("../app/page.tsx", import.meta.url), "utf8").includes("ringosec/scan@v1"))
   bad.push("app/page.tsx: does not show ringosec/scan@v1, the product that works today");
+
+// A workflow gives write access to the one job that needs it, never to every job in the file.
+const workflows = new URL("../.github/workflows/", import.meta.url);
+for (const f of readdirSync(workflows)) {
+  const top = readFileSync(new URL(f, workflows), "utf8").split(/^jobs:/m)[0];
+  if (/^permissions:\s*write-all|^ +[\w-]+: *write\b/m.test(top)) bad.push(`${f}: write permission for the whole workflow; move it to the job`);
+}
 
 // Checkout must refuse a valid order before it reaches Stripe, and still reject bad input with 400.
 const { default: worker } = await import(process.env.WORKER ?? "../worker.mjs");
@@ -31,7 +38,7 @@ if (valid !== 503 || calls) bad.push(`worker.mjs: a valid order got ${valid} and
 if (invalid !== 400) bad.push(`worker.mjs: a bad org got ${invalid}, want 400`);
 
 if (bad.length) {
-  console.error(`The site offers something that does not exist:\n${bad.join("\n")}`);
+  console.error(`Claims check failed:\n${bad.join("\n")}`);
   process.exit(1);
 }
 console.log("claims: ok");
