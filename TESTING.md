@@ -7,6 +7,7 @@ One command per environment. Each exits non-zero on failure and says what to fix
 | `npm run check:live` | Production (ringosec.com), or `SITE=<url>` | none | - |
 | `npm run check:entitlement` | Stripe sandbox | `STRIPE_SECRET_KEY` (`sk_test_`/`rk_test_` only) | Local: macOS keychain `ringosec-stripe-sandbox`. CI: repo secret `STRIPE_SANDBOX_KEY` |
 | `npm run check:cloudflare` | Local `wrangler dev` (local D1 + KV, Turnstile always-fail test secret) + Stripe sandbox | `STRIPE_SECRET_KEY` (test only) | Same keychain entry. Proven to fail when the Turnstile check is skipped |
+| `npm run check` | Every package under `packages/`, through Turborepo (in-memory SQLite, no network) | none | - |
 
 Test data (org names, test card, price lookup key, probe paths) is in [`test/fixtures.json`](./test/fixtures.json).
 Change it there, never inline in a script.
@@ -20,6 +21,7 @@ Change it there, never inline in a script.
 | Stripe | Bad checkout input never reaches Stripe | both | Sends invalid org and repo counts |
 | Cloudflare | HTTPS redirect, WAF blocks probe paths | `check:live` | Plain requests |
 | Cloudflare | Security headers allow only our outside hosts | `check:live` | Reads the CSP header |
+| Cloudflare | Feedback board: posts stay hidden until approved, one vote per browser, rate limit, human check | `check` (rules), `check:cloudflare` (local Worker) | Real migration on local databases |
 | PostHog | Allowed by CSP | `check:live` | Events themselves: PostHog MCP, project 823769 |
 
 Never test with a live card or a real purchase: the sandbox runs the same code with Stripe's test cards.

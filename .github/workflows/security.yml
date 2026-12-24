@@ -30,6 +30,7 @@ jobs:
       - run: node scripts/check-posthog.mjs
       - run: node scripts/check-claims.mjs
       - run: node scripts/check-cache.mjs
+      - run: node packages/feedback/check.mjs
   scorecard:
     if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest

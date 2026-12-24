@@ -1,0 +1,18 @@
+{
+  "name": "@ringosec/feedback",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "license": "FSL-1.1-ALv2",
+  "exports": {
+    "./api": "./api.mjs",
+    "./board": "./board.tsx"
+  },
+  "scripts": {
+    "check": "node check.mjs"
+  },
+  "peerDependencies": {
+    "lucide-react": "*",
+    "react": "^19.0.0"
+  }
+}

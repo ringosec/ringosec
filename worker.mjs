@@ -7,13 +7,18 @@
 //   DB (D1)      status components and incidents, written by the Cron Trigger below.
 //   Cron         every 15 minutes: probe the site and APIs in-process, record changes in DB.
 //   Turnstile    on checkout, only when TURNSTILE_SECRET is set (see TESTING.md for test keys).
+//   Rate limit   FEEDBACK_LIMIT, 5 posts or votes a minute per visitor.
 //
 // POST /api/checkout  form: org, repos  -> 303 to Stripe Checkout (Team plan, quantity = private repos)
 //                     503 until TEAM_ON_SALE=true
 // GET  /api/entitlement?org=<github-org> -> { org, active, repos }
 // GET  /api/status                       -> { checked, components, incidents } for ringosec.com/status
+// /api/feedback  the feedback board: packages/feedback/api.mjs
 // Manage billing is Stripe's Customer Portal login page: a plain link on the site, no route here.
 // /ingest/*  PostHog reverse proxy: same-origin, so blockers that drop *.posthog.com don't drop our funnel.
+
+// By path, not package name: check-claims and check-cache import this file in CI without an install.
+import { feedback } from './packages/feedback/api.mjs';
 
 const ORG = /^[a-z\d](?:[a-z\d]|-(?=[a-z\d])){0,38}$/; // GitHub org/user name rules
 
@@ -142,6 +147,7 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     if (url.pathname.startsWith('/ingest/')) return ingest(request, url);
+    if (/^\/api\/feedback(\/|$)/.test(url.pathname)) return feedback(request, env, human);
     try {
       if (url.pathname === '/api/checkout' && request.method === 'POST') {
         const form = await request.formData();

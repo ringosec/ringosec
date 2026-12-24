@@ -45,6 +45,17 @@ try {
   const res = await fetch(`${base}/api/checkout`, { method: 'POST', body: new URLSearchParams({ org: 'acme', repos: '1' }), redirect: 'manual' });
   assert.equal(res.status, 403, `checkout with a failed Turnstile token answered ${res.status}`);
   console.log('ok   turnstile blocks a failed token');
+
+  // Feedback board: the real D1 tables, rate limit binding and human check behind /api/feedback.
+  const list = await fetch(`${base}/api/feedback`);
+  assert.equal(list.status, 200);
+  assert.deepEqual(await list.json(), { posts: [] });
+  const send = (path, method, body) => fetch(`${base}/api/feedback${path}`, { method, body, headers: { origin: base } });
+  const blocked = await send('', 'POST', new URLSearchParams({ kind: 'idea', title: 'From the check', body: 'Never stored: the token fails.' }));
+  assert.equal(blocked.status, 403, `feedback with a failed Turnstile token answered ${blocked.status}`);
+  const votes = await Promise.all(Array.from({ length: 12 }, () => send('/1/vote', 'PUT')));
+  assert.deepEqual([...new Set(votes.map((r) => r.status))].sort(), [404, 429], 'votes on a missing post are refused, then rate limited');
+  console.log('ok   feedback: list, human check, rate limit');
 } finally {
   process.kill(-dev.pid, 'SIGTERM');
   rmSync(state, { recursive: true, force: true });
