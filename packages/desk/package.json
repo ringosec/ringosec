@@ -1,0 +1,22 @@
+{
+  "name": "@ringosec/desk",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "license": "FSL-1.1-ALv2",
+  "description": "Support, surveys, alerts and the private page that runs them.",
+  "exports": {
+    "./api": "./api.mjs",
+    "./admin": "./admin.mjs",
+    "./notify": "./notify.mjs",
+    "./support-form": "./support-form.tsx",
+    "./survey": "./survey.tsx",
+    "./console": "./console.tsx"
+  },
+  "scripts": {
+    "check": "node check.mjs"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0"
+  }
+}

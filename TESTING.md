@@ -22,6 +22,9 @@ Change it there, never inline in a script.
 | Cloudflare | HTTPS redirect, WAF blocks probe paths | `check:live` | Plain requests |
 | Cloudflare | Security headers allow only our outside hosts | `check:live` | Reads the CSP header |
 | Cloudflare | Feedback board: posts stay hidden until approved, one vote per browser, rate limit, human check | `check` (rules), `check:cloudflare` (local Worker) | Real migration on local databases |
+| Cloudflare | Support and survey: input rules, same-origin, rate limit, human check | `check` (rules), `check:cloudflare` (human check) | Real migrations on local databases |
+| Cloudflare | `/admin` refuses missing, forged, expired and wrong-audience Access tokens, and everyone while unconfigured | `check`, `check:cloudflare` | Tokens signed by a key made for the run |
+| Cloudflare | Alerts: new message or post, component down or recovered; a failed send loses nothing | `check` | Fake `EMAIL` binding |
 | PostHog | Allowed by CSP | `check:live` | Events themselves: PostHog MCP, project 823769 |
 
 Never test with a live card or a real purchase: the sandbox runs the same code with Stripe's test cards.
@@ -56,6 +59,10 @@ steps, the status Stripe should reach, and whether that org should be entitled.
 
 - **GitHub App sign-in (app 6258062):** no check until the App's private key is stored as a repo secret.
 - **WorkOS:** planned, not built.
+- **Cloudflare Access:** the application is live and `/admin` redirects to its sign-in, but a full sign-in is only proven in production, once the admin page is deployed.
+- **Alert emails:** a real email from `alerts@ringosec.com` was delivered through the API on 2026-12-22. No check sends one through the Worker's `EMAIL` binding.
+- **Support, survey and admin UI:** no automated browser check.
+- **Turnstile on these forms:** none of the feedback, support or survey forms renders a widget, so setting `TURNSTILE_SECRET` would refuse all three.
 
 ## Adding a third party
 
