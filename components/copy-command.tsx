@@ -11,7 +11,6 @@ export function CopyCommand({ command }: { command: string }) {
       className="group inline-flex h-11 items-center gap-3 rounded-lg border border-white/15 bg-white/[0.04] px-4 font-mono text-sm text-foreground transition-colors hover:border-white/30 hover:bg-white/[0.07] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-text"
       aria-label={`Copy ${command}`}
     >
-      <span className="text-coat">$</span>
       <span>{command}</span>
       {copied ? <Check className="size-4 text-brand-text" aria-hidden /> : <Copy className="size-4 text-coat transition-colors group-hover:text-foreground" aria-hidden />}
       <span className="sr-only" aria-live="polite">{copied ? 'Copied' : ''}</span>
