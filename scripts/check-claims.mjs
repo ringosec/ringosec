@@ -1,12 +1,13 @@
 // The site may only offer what a visitor can use today. Each entry goes away when the thing ships.
 import { readFileSync } from "node:fs";
 
-const files = ["app/page.tsx", "app/layout.tsx"];
+const files = ["app/page.tsx", "app/layout.tsx", "app/help/page.tsx"];
 const unbuilt = [
   [/npx ringosec/, "the ringosec CLI is not published"],
   [/claude mcp add/, "the MCP server is not published"],
   [/action="\/api\/checkout"/, "Team checkout is paused until the weekly fix PR exists"],
   [/sends one (grouped )?fix PR a week/, "the weekly fix PR is not built"],
+  [/\$15|Team plan/, "nothing is on sale"],
   [/feedback\.ringosec\.com/, "Featurebase was dropped"],
 ];
 
