@@ -8,6 +8,7 @@ const unbuilt = [
   [/claude mcp add/, "the MCP server is not published"],
   [/action="\/api\/checkout"/, "Team checkout is paused until the weekly fix PR exists"],
   [/sends one (grouped )?fix PR a week/, "the weekly fix PR is not built"],
+  [/\$15|Team plan/, "nothing is on sale"],
   [/feedback\.ringosec\b/, "Featurebase was dropped"],
 ];
 
