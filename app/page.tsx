@@ -84,7 +84,7 @@ export default function Page() {
       }
       features={
         <>
-          <section aria-label="Why teams trust the verdict" className="border-b border-white/10">
+          <section aria-label="How the verdict is reached" className="border-b border-white/10">
             <Container size="content">
               <dl className="grid divide-y divide-white/10 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
                 {proof.map((p) => (
