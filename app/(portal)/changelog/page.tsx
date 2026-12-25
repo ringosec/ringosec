@@ -9,6 +9,15 @@ const RELEASES = 'https://github.com/ringosec/scan/releases';
 // Tagged releases only, newest first. Work on a branch goes on /roadmap.
 const entries = [
   {
+    version: 'v1', date: '2026-12-24', tag: 'New', title: 'The weekly fix PR, and Node 24',
+    changes: [
+      'A weekly fix workflow: one pull request with dependency upgrades that have advisories, opened only if your tests pass. You add it as a separate workflow file. It has not opened a real pull request yet.',
+      'The Action runs on Node 24.',
+      'CommonJS files are now checked instead of skipped.',
+      'A warning names how many files could not be parsed or crashed a rule, so they are not counted as checked.',
+    ],
+  },
+  {
     version: 'v1.0.0', date: '2026-12-16', tag: 'New', title: 'The scan, as a GitHub Action',
     changes: [
       'Security rules for JavaScript and TypeScript, including MCP tool handlers.',
