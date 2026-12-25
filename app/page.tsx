@@ -18,6 +18,7 @@ const proof = [
 
 const SCAN_URL = 'https://github.com/ringosec/scan';
 const USES = '- uses: ringosec/scan@v1';
+const PLUGIN_URL = 'https://github.com/ringosec/scan/blob/main/plugin/README.md';
 
 const btn = 'inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg px-5 text-sm font-medium transition-colors xs:w-auto';
 const btnPrimary = `${btn} bg-foreground text-background hover:bg-foreground/90`;
@@ -114,14 +115,14 @@ export default function Page() {
           <section id="agents" className="scroll-mt-20 border-y border-white/10 bg-card/40 py-section-comfortable">
             <Container size="content" className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
               <div className="min-w-0">
-                <Badge live={false} />
-                <Typography variant="h2" as="h2" className="mt-4">Your agent asks before it installs.</Typography>
+                <Badge live />
+                <Typography variant="h2" as="h2" className="mt-4">Check npm packages before your agent installs them.</Typography>
                 <Typography variant="long" tone="muted" className="mt-4 max-w-prose">
-                  Before your agent adds a package, a server or a skill, it will get a verdict with the rule and the line that triggered it. We are building this now.
+                  The Claude Code plugin looks up npm packages before your agent installs them. Known malware is blocked. Other findings are a warning. It is free, and we claim no detection rate. <a href={PLUGIN_URL} className="text-brand-text underline">Read what it checks and what it misses</a>.
                 </Typography>
               </div>
-              <CodeWindow title="preview · not released">
-                <pre className="overflow-x-auto whitespace-pre-wrap break-words"><code><span className="text-coat">agent ›</span> install a new MCP server{'\n'}<span className="text-coat">ringosec ›</span> <span className="text-brand-text">hold</span>: a tool argument reaches a shell call</code></pre>
+              <CodeWindow title="install in Claude Code">
+                <pre className="overflow-x-auto whitespace-pre-wrap break-words"><code>claude plugin marketplace add ringosec/scan{'\n'}claude plugin install ringosec@ringosec</code></pre>
               </CodeWindow>
             </Container>
           </section>
