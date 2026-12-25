@@ -43,15 +43,17 @@ export const articles: Article[] = [
       <pre><code>{`permissions:
   contents: read
   security-events: write
+  actions: read # needed on private repositories
 
 steps:
   - uses: actions/checkout@v4
   - uses: ringosec/scan@v1
     id: scan
-  - uses: github/codeql-action/upload-sarif@v3
+  - uses: github/codeql-action/upload-sarif@v4
+    if: \${{ !cancelled() && steps.scan.outputs.sarif }}
     with:
       sarif_file: \${{ steps.scan.outputs.sarif }}`}</code></pre>
-      <p>The upload needs the <code>security-events: write</code> permission. This step is optional: without it, findings still show as annotations.</p>
+      <p>The upload needs the <code>security-events: write</code> permission, and <code>actions: read</code> on private repositories. This step is optional: without it, findings still show as annotations.</p>
     </>,
   },
   {
@@ -81,6 +83,7 @@ steps:
       <p>The weekly fix runs your tests next to the code of the new package versions. A hostile package could read your source during that job and send it out. That job gets no secrets.</p>
       <p>This website stores what you send it. A <a href="/feedback">feedback</a> post keeps its type, title and details, and is public once we approve it; voting sets one cookie with a random id. A <a href="/support">support</a> message keeps your email address and the message, so we can reply. The answer under a help article keeps the page, your choice and your comment.</p>
       <p>We don&apos;t store your IP address with any of them; it is only used to limit how often one visitor can send.</p>
+      <p>This website also uses PostHog for analytics. It records page views, page leaves, clicks and form submissions, with the page address, referrer, browser and device, and PostHog receives your IP address. It keeps an id in your browser, in local storage and in a cookie that lasts 365 days.</p>
     </>,
   },
   {
