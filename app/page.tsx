@@ -60,19 +60,27 @@ export default function Page() {
           <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(to_right,rgb(255_255_255/0.04)_1px,transparent_1px),linear-gradient(to_bottom,rgb(255_255_255/0.04)_1px,transparent_1px)] bg-[size:48px_48px] [mask-image:radial-gradient(ellipse_80%_70%_at_70%_0%,black,transparent)]" />
           <Container size="content">
             <Hero
-              eyebrow="Security checks for MCP servers and the code around them"
-              headline={<>Catch unsafe code <span className="text-brand-text">before it merges</span>.</>}
-              body="ringosec/scan is a GitHub Action that finds injection, eval and unsafe MCP tool handlers in JavaScript and TypeScript, and marks the line in your pull request."
+              eyebrow="Dependency fixes for npm projects, and a scan of your own code"
+              headline={<>One dependency fix PR a week, <span className="text-brand-text">only if your tests pass</span>.</>}
+              body="It groups upgrades for packages with known advisories into one pull request, after your own tests ran on it. A second check scans your JavaScript and TypeScript for injection, eval and unsafe MCP tool handlers, and marks the line in the pull request."
               actions={
                 <>
+                  <a href="/help/weekly-fix" data-event="install_clicked" className={btnPrimary}>Set up the weekly fix <ArrowRight className="size-4" aria-hidden /></a>
                   <CopyCommand command={USES} />
-                  <a href={SCAN_URL} data-event="install_clicked" className={btnPrimary}>Get started <ArrowRight className="size-4" aria-hidden /></a>
                 </>
               }
               media={
-                <CodeWindow title=".github/workflows/security.yml">
-                  <pre className="overflow-x-auto"><code>on: pull_request{'\n'}jobs:{'\n'}  scan:{'\n'}    runs-on: ubuntu-latest{'\n'}    steps:{'\n'}      - uses: actions/checkout@v4{'\n'}      <span className="text-brand-text">{USES}</span></code></pre>
+                // The words of a real PR: title and test run from src/fix/body.mjs in ringosec/scan.
+                <CodeWindow title="Example: the weekly fix PR">
+                  <p className="break-words text-foreground">fix(deps): upgrade 2 packages with known advisories</p>
+                  <div className="mt-4 space-y-1 text-muted-foreground">
+                    <p className="text-brand-text">Test run</p>
+                    <p>npm ci &amp;&amp; npm test</p>
+                    <p>Base: exit 0.</p>
+                    <p>With these upgrades: exit 0.</p>
+                  </div>
                   <div className="mt-4 space-y-1 border-t border-white/10 pt-3 text-muted-foreground">
+                    <p className="text-brand-text">{USES}</p>
                     <p>example/finding.js:1</p>
                     <p className="break-words text-foreground">node-security/detect-eval-with-expression</p>
                     <p>CWE-95: eval() on an input</p>
