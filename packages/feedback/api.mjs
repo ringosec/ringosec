@@ -36,7 +36,7 @@ async function post(request, env, human) {
   try { form = await request.formData(); } catch { return fail(400, 'Send the form fields kind, title and body.'); }
   const kind = String(form.get('kind') ?? '');
   const title = String(form.get('title') ?? '').trim();
-  const body = String(form.get('body') ?? '').trim();
+  const body = String(form.get('body') ?? '').replaceAll('\r\n', '\n').trim(); // forms send CRLF; maxLength counts LF
   if (!KINDS.includes(kind)) return fail(400, 'Choose what this is about.');
   if (title.length < 5 || title.length > 120) return fail(400, 'Write a title of 5 to 120 characters.');
   if (body.length < 10 || body.length > 2000) return fail(400, 'Write details of 10 to 2,000 characters.');
