@@ -32,7 +32,7 @@ jobs:
       - run: node scripts/check-cache.mjs
       - run: node packages/feedback/check.mjs
       - run: node packages/desk/check.mjs
-      - run: node --test scripts/check-claims.test.mjs scripts/help-facts.test.mjs scripts/plugin-live.test.mjs
+      - run: node --test scripts/check-claims.test.mjs scripts/help-facts.test.mjs scripts/plugin-live.test.mjs scripts/privacy-facts.test.mjs
   scorecard:
     if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest

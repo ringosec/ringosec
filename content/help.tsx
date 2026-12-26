@@ -71,15 +71,18 @@ steps:
     </>,
   },
   {
-    slug: 'privacy', category: 'Security and privacy', title: 'What leaves your runner',
-    summary: 'Package names and versions, for the weekly fix PR only.',
-    keywords: 'data upload private repo network telemetry osv npm registry',
+    slug: 'privacy', category: 'Security and privacy', title: 'What Ringo sends',
+    summary: 'Package names and versions, never your source code.',
+    keywords: 'data upload leaves runner private repo network telemetry osv npm registry plugin terminal',
     body: <>
-      <p>The scan and the weekly fix PR run on your own GitHub Actions runner. We never send your source code anywhere, on public or private repos.</p>
+      <p>The scan and the weekly fix PR run on your own GitHub Actions runner. The plugin and the terminal scan run on your own machine. None of them sends your source code anywhere, on public or private repos.</p>
       <ul>
-        <li>The scan sends nothing.</li>
-        <li>The weekly fix PR sends package names and versions to <code>api.osv.dev</code> and the npm registry.</li>
+        <li><strong>The code scan in the Action</strong> sends nothing.</li>
+        <li><strong>The weekly fix PR</strong> sends package names and versions to <code>api.osv.dev</code> and the npm registry.</li>
+        <li><strong>The Claude Code plugin</strong> sends the names and versions of the packages being installed to <code>api.osv.dev</code>, and their names to the public npm registry.</li>
+        <li><strong>A scan in your terminal</strong> sends the package names and versions in your lockfile to <code>api.osv.dev</code>. The check for new packages also sends their names to the public npm registry.</li>
       </ul>
+      <p>The names of private packages in your lockfile are sent too. None of these sends anything to Ringo.</p>
       <p>The weekly fix runs your tests next to the code of the new package versions. A hostile package could read your source during that job and send it out. That job gets no secrets.</p>
       <p>This website stores what you send it. A <a href="/feedback">feedback</a> post keeps its type, title and details, and is public once we approve it; voting sets one cookie with a random id. A <a href="/support">support</a> message keeps your email address and the message, so we can reply. The answer under a help article keeps the page, your choice and your comment.</p>
       <p>We don&apos;t store your IP address with any of them; it is only used to limit how often one visitor can send.</p>
