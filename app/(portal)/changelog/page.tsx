@@ -11,7 +11,7 @@ const entries = [
   {
     version: 'v1', date: '2026-12-24', tag: 'New', title: 'The weekly fix PR, and Node 24',
     changes: [
-      'A weekly fix workflow: one pull request with dependency upgrades that have advisories, opened only if your tests pass. You add it as a separate workflow file. It has not opened a real pull request yet.',
+      'A weekly fix workflow: one pull request with dependency upgrades that have advisories, opened only if your tests pass. You add it as a separate workflow file. It has opened one real pull request, on one of our own repos.',
       'The Action runs on Node 24.',
       'CommonJS files are now checked instead of skipped.',
       'A warning names how many files could not be parsed or crashed a rule, so they are not counted as checked.',
