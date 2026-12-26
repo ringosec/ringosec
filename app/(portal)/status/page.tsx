@@ -9,8 +9,6 @@ import { StatusTemplate } from '@/components/ui/templates/status-template';
 const SOURCE = '/api/status';
 const NAMES: Record<string, string> = {
   site: 'ringosec.com',
-  entitlement: 'Entitlement API (/api/entitlement)',
-  checkout: 'Checkout API (/api/checkout)',
   scan: 'GitHub Action (ringosec/scan@v1)',
 };
 
@@ -39,7 +37,7 @@ export default function StatusPage() {
   if (!data) return <StatusTemplate.Skeleton />;
   return (
     <StatusTemplate
-      description="Whether the site, the APIs and the Action are working, and past incidents."
+      description="Whether the site and the Action are working, and past incidents."
       components={Object.entries(data.components).map(([id, c]) => ({ id, name: NAMES[id] ?? id, operational: c.ok, since: c.since }))}
       incidents={data.incidents.map((i) => ({
         id: i.component + i.started,

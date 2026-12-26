@@ -7,23 +7,15 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 
 const site = process.env.SITE || 'https://ringosec.com';
 const file = process.argv[2];
-const get = (path, init) => fetch(new URL(path, site), { redirect: 'manual', signal: AbortSignal.timeout(15_000), ...init });
-async function expect(path, status, init) {
-  const res = await get(path, init);
+const get = (path) => fetch(new URL(path, site), { redirect: 'manual', signal: AbortSignal.timeout(15_000) });
+async function expect(path, status) {
+  const res = await get(path);
   if (res.status !== status) throw new Error(`${path} answered HTTP ${res.status}, expected ${status}`);
   return res;
 }
 
 const probes = {
   site: () => expect('/', 200),
-  // Stripe is reached: an org that never subscribed is not active.
-  entitlement: async () => {
-    const body = await (await expect('/api/entitlement?org=ringosec-status-probe', 200)).json();
-    if (body.active !== false) throw new Error(`/api/entitlement answered ${JSON.stringify(body).slice(0, 100)}`);
-  },
-  // ponytail: bad input only, so nothing is created in the live Stripe account. Proves the route
-  // answers; a real Checkout Session is covered by the sandbox check, not here.
-  checkout: () => expect('/api/checkout', 400, { method: 'POST', body: new URLSearchParams({ org: '-bad', repos: '1' }) }),
 };
 
 // '' = up, otherwise what failed. One retry, so a single dropped request does not open an incident.

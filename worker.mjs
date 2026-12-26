@@ -5,7 +5,7 @@
 // Cloudflare free services, each with one job (bindings in wrangler.jsonc):
 //   CACHE (KV)   entitlement answers for 5 minutes, so a busy CI fleet costs one Stripe call per org.
 //   DB (D1)      status components and incidents, written by the Cron Trigger below.
-//   Cron         every 15 minutes: probe the site and APIs in-process, record changes in DB.
+//   Cron         every 15 minutes: probe the site in-process, record changes in DB.
 //   Turnstile    on checkout, only when TURNSTILE_SECRET is set (see TESTING.md for test keys).
 //   Rate limit   FEEDBACK_LIMIT, 5 posts or votes a minute per visitor.
 //
@@ -111,11 +111,6 @@ export async function checkout(env, url, form) {
 // In-process probes: they miss DNS and edge outages; an outside probe (status.yml) covers those.
 const probes = {
   site: async (env) => { const r = await env.ASSETS.fetch('https://ringosec.com/'); if (r.status !== 200) throw new Error(`/ answered HTTP ${r.status}`); },
-  entitlement: async (env) => { const e = await entitlement(env, 'ringosec-status-probe'); if (e.active !== false) throw new Error('probe org is entitled'); },
-  checkout: async (env) => {
-    const r = await checkout(env, new URL('https://ringosec.com/api/checkout'), new URLSearchParams({ org: '-bad', repos: '1' }));
-    if (r.status !== 400) throw new Error(`/api/checkout answered HTTP ${r.status}, expected 400`);
-  },
 };
 
 export async function probe(env, now = new Date().toISOString()) {
@@ -140,9 +135,10 @@ export async function probe(env, now = new Date().toISOString()) {
 }
 
 export async function status(env) {
+  // Nothing is on sale, so billing is not on the status page. Rows from when it was probed stay in D1.
   const [c, i] = await env.DB.batch([
-    env.DB.prepare('SELECT name, ok, since, checked FROM components'),
-    env.DB.prepare('SELECT component, started, resolved, detail FROM incidents ORDER BY started DESC LIMIT 50'),
+    env.DB.prepare("SELECT name, ok, since, checked FROM components WHERE name NOT IN ('entitlement', 'checkout')"),
+    env.DB.prepare("SELECT component, started, resolved, detail FROM incidents WHERE component NOT IN ('entitlement', 'checkout') ORDER BY started DESC LIMIT 50"),
   ]);
   const components = Object.fromEntries(c.results.map((r) => [r.name, { ok: !!r.ok, since: r.since }]));
   const checked = c.results.reduce((m, r) => (r.checked > m ? r.checked : m), '');

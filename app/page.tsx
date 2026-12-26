@@ -17,7 +17,9 @@ const proof = [
 ];
 
 const SCAN_URL = 'https://github.com/ringosec/scan';
-const USES = '- uses: ringosec/scan@v1';
+const SCAN_STEP = '- uses: ringosec/scan@v1';
+// A new workflow has nothing checked out, so the copied text needs both steps.
+const USES = `- uses: actions/checkout@v5\n${SCAN_STEP}`;
 const PLUGIN_URL = 'https://github.com/ringosec/scan/blob/main/plugin/README.md';
 
 const btn = 'inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg px-5 text-sm font-medium transition-colors xs:w-auto';
@@ -80,7 +82,7 @@ export default function Page() {
                     <p>With these upgrades: exit 0.</p>
                   </div>
                   <div className="mt-4 space-y-1 border-t border-white/10 pt-3 text-muted-foreground">
-                    <p className="text-brand-text">{USES}</p>
+                    <p className="text-brand-text">{SCAN_STEP}</p>
                     <p>example/finding.js:1</p>
                     <p className="break-words text-foreground">node-security/detect-eval-with-expression</p>
                     <p>CWE-95: eval() on an input</p>
@@ -154,7 +156,7 @@ export default function Page() {
           variant="card"
           tone="neutral"
           className="pt-0"
-          title={<span className="flex flex-col items-center gap-6"><MarkDark size={56} />Add one line to your workflow.</span>}
+          title={<span className="flex flex-col items-center gap-6"><MarkDark size={56} />Add two lines to your workflow.</span>}
           actions={<><CopyCommand command={USES} /><a href={SCAN_URL} data-event="install_clicked" className={btnPrimary}>Get started <ArrowRight className="size-4" aria-hidden /></a></>}
         />
       }
