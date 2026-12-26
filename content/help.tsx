@@ -68,7 +68,7 @@ steps:
         <li>Start it by hand: on the <strong>Actions</strong> tab, choose <strong>ringosec fix</strong>, then <strong>Run workflow</strong>. The file starts as a dry run: it shows the pull request text and opens nothing.</li>
         <li>To get real pull requests, change <code>dry-run: true</code> to <code>dry-run: false</code> in that file and commit it.</li>
       </ol>
-      <p>To copy the file by hand instead, take it from <a href="https://github.com/ringosec/scan#weekly-fix-pr">the scan README</a> and replace <code>&lt;full commit sha&gt;</code> with a commit of ringosec/scan. That copy opens real pull requests from the start.</p>
+      <p>To copy the file by hand instead, take it from <a href="https://github.com/ringosec/scan">the ringosec/scan repository</a>. That copy opens real pull requests from the start.</p>
       <p>It needs a <code>package-lock.json</code> with lockfileVersion 2 or 3. It makes no major upgrades, and takes at most 5 packages at a time. CI on the pull request waits until someone clicks <strong>Approve workflows to run</strong>.</p>
       <p>No pull request is opened for private packages that need a token, or for a project with a git or file dependency. In a public repository, GitHub turns off scheduled workflows after 60 days without activity; you can turn this one on again on the <strong>Actions</strong> tab.</p>
     </>,

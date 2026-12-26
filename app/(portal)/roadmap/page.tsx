@@ -6,17 +6,19 @@ import { steps } from '@/content/roadmap';
 
 export const metadata: Metadata = { title: 'Roadmap · Ringo Security', description: 'What works today, what we are building, and what comes next.' };
 
+// Released, but not part of the home page's list of what the scan does.
+const plugin = { title: 'Check npm packages before your agent installs them', body: 'In the Claude Code plugin, not in scan@v1. Known malware is blocked. Other findings are a warning.' };
+
 const columns = [
-  { name: 'Building now', description: 'In progress.', items: [{ title: 'A verdict before your agent installs', body: 'Your coding agent asks before it adds a package, a server or a skill, and gets an answer.' }] },
   { name: 'Coming', description: 'Planned, no dates yet.', items: steps.filter((s) => !s.live) },
-  { name: 'Works today', description: 'In ringosec/scan@v1.', items: steps.filter((s) => s.live) },
+  { name: 'Works today', description: 'Released in ringosec/scan.', items: [...steps.filter((s) => s.live), plugin] },
 ];
 
 export default function Roadmap() {
   return (
     <Container size="content" className="py-12 md:py-16" render={<main />}>
       <PageIntro title="Roadmap">What we are building, in order. Want something sooner, or something else? <a href="/feedback" className="text-brand-text underline">Tell us</a>.</PageIntro>
-      <div className="mt-10 grid items-start gap-6 md:grid-cols-3">
+      <div className="mt-10 grid items-start gap-6 md:grid-cols-2">
         {columns.map((c) => (
           <section key={c.name}>
             <h2 className="flex items-center gap-2 font-heading text-lg font-semibold">{c.name} <span className="rounded-full border border-white/15 px-2 font-mono text-xs leading-5 font-normal text-muted-foreground"><span className="sr-only">Items: </span>{c.items.length}</span></h2>

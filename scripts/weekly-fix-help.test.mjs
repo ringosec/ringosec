@@ -1,5 +1,6 @@
 // The weekly fix article says what stops the workflow from showing or a PR from opening. Reads the built site: run `npm run build` first.
 import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 
@@ -34,8 +35,16 @@ test("it says which line turns the dry run off", () => {
   assert.match(text, /change dry-run: true to dry-run: false/);
 });
 
-test("it says the placeholder in the README's copy must be replaced", () => {
-  assert.match(text, /replace <full commit sha> with a commit of ringosec\/scan/);
+// The README pins a real commit, so the help must not ask for one. To check the README too:
+// SCAN_REPO=<checkout of ringosec/scan> (SCAN_REF, default HEAD). Any .md file there may hold the workflow.
+test("it asks for no edit of the commit in the README's copy", () => {
+  assert.doesNotMatch(text, /full commit sha|replace /i);
+});
+
+test("the README it ships with pins a real commit", { skip: !process.env.SCAN_REPO && "set SCAN_REPO" }, () => {
+  const args = ["-C", process.env.SCAN_REPO, "grep", "-h", "workflows/fix.yml@", process.env.SCAN_REF || "HEAD", "--", "*.md"];
+  const pins = execFileSync("git", args, { encoding: "utf8" }).trim().split("\n");
+  for (const pin of pins) assert.match(pin, /fix\.yml@[0-9a-f]{40}\b/);
 });
 
 test("it asks for no dry-run box: the written file has none", () => {

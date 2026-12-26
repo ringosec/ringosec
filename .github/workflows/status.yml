@@ -1,5 +1,5 @@
 name: status
-# Probes ringosec.com, /api/entitlement, /api/checkout and ringosec/scan@v1 every 15 minutes, and
+# Probes ringosec.com and ringosec/scan@v1 every 15 minutes, and
 # records the result on the `status` branch (status.json), which ringosec.com/status reads.
 # Free: public repo. A red run is the alert (GitHub emails the workflow's owner).
 # ponytail: GitHub may delay or skip cron runs under load; a hosted monitor if minutes matter.
