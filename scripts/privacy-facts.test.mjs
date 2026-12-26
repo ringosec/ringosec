@@ -25,3 +25,17 @@ for (const label of ["The weekly fix PR", "The Claude Code plugin", "A scan in y
 test("it says that private package names are sent too", () => {
   assert.match(article, /private packages/);
 });
+
+// The PostHog project has these on, so the page has to refuse them: the article lists only page views, clicks and forms.
+test("the site refuses recordings and the other capture the article does not mention", () => {
+  const layout = readFileSync(new URL("../app/layout.tsx", import.meta.url), "utf8");
+  const options = layout.match(/posthog\.init\(.*?,(\{.*?\})\)/)?.[1] ?? "";
+  for (const option of [
+    "disable_session_recording:true",
+    "capture_heatmaps:false",
+    "capture_exceptions:false",
+    "capture_performance:false",
+    "capture_dead_clicks:false",
+  ]) assert.ok(options.includes(option), `posthog.init lacks ${option}`);
+  assert.doesNotMatch(options, /capture_pageview|autocapture/);
+});
