@@ -18,7 +18,12 @@ const FUNNEL = `document.addEventListener('submit',function(e){var f=e.target;if
 export const metadata: Metadata = {
   title: 'Ringo Security: catch unsafe code before it merges',
   description:
-    'A GitHub Action that finds injection, eval and unsafe MCP tool handlers in JavaScript and TypeScript, and marks the line in your pull request.',
+    'One grouped dependency fix PR a week, with your tests run before it opens. Plus a scan that finds injection, eval and unsafe MCP tool handlers in JavaScript and TypeScript.',
+  // Pages set only their own title and description, so they all share this card.
+  metadataBase: new URL('https://ringosec.com'),
+  openGraph: { images: ['/og.png'] },
+  twitter: { card: 'summary_large_image' },
+  icons: { icon: ['/favicon.svg', { url: '/favicon-32.png', sizes: '32x32' }], apple: '/apple-touch-icon.png' },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
