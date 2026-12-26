@@ -19,3 +19,9 @@ test("the code scanning snippet has actions: read and upload-sarif@v4", () => {
 test("if the site loads PostHog, the privacy article names it", () => {
   if (/posthog\.init\(/.test(read("app/layout.tsx"))) assert.match(article("privacy"), /PostHog/);
 });
+
+test("the install article names the build folders the scan really skips", () => {
+  const all = read("content/help.tsx");
+  assert.doesNotMatch(all, /build output/);
+  assert.match(all, /It skips <code>node_modules<\/code>, <code>dist<\/code>, <code>\.next<\/code>/);
+});
