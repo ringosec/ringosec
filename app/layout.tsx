@@ -16,7 +16,7 @@ const scriptValue = (v: string) =>
 const FUNNEL = `document.addEventListener('submit',function(e){var f=e.target;if(f.action&&f.action.endsWith('/api/checkout'))posthog.capture('subscribe_clicked',{org:f.org&&f.org.value,repos:f.repos&&Number(f.repos.value)},{transport:'sendBeacon'})});document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-event]');if(a)posthog.capture(a.dataset.event,{href:a.href},{transport:'sendBeacon'})});var o=new URLSearchParams(location.search).get('subscribed');if(o){posthog.group('organization',o);posthog.capture('checkout_completed',{org:o});history.replaceState(null,'',location.pathname+location.hash)}`;
 
 export const metadata: Metadata = {
-  title: 'Ringo Security: catch unsafe code before it merges',
+  title: 'Ringo Security: one tested dependency fix PR a week',
   description:
     'One grouped dependency fix PR a week, with your tests run before it opens. Plus a scan that finds injection, eval and unsafe MCP tool handlers in JavaScript and TypeScript.',
   // Pages set only their own title and description, so they all share this card.
