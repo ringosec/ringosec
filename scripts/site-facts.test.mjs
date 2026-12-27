@@ -83,3 +83,14 @@ test("the status page does not claim to check the Action, which the Worker does 
 test("a click on a copy button is counted", () => {
   assert.match(read("out/index.html"), /<button[^>]*data-event="command_copied"[^>]*aria-label="Copy /);
 });
+
+test("a form sent before the script loads is posted to its handler, not put in the address", () => {
+  const cases = [["out/support.html", "/api/support"], ["out/feedback.html", "/api/feedback"], ["out/help/privacy.html", "/api/survey"]];
+  for (const [page, action] of cases) {
+    const forms = read(page).match(/<form\b[^>]*>/g) ?? [];
+    const own = forms.filter((f) => f.includes(`action="${action}"`));
+    assert.equal(own.length, 1, `${page} has one form for ${action}: ${forms}`);
+    assert.match(own[0], /method="post"/i, page);
+    assert.ok(forms.every((f) => /method="post"/i.test(f)), `${page} has a form that would use the address`);
+  }
+});

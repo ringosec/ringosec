@@ -30,7 +30,7 @@ export function Survey({ page }: { page: string }) {
   }
 
   return (
-    <form onSubmit={submit} className="ph-no-capture mt-10 border-t border-white/10 pt-6">
+    <form method="post" action="/api/survey" onSubmit={submit} className="ph-no-capture mt-10 border-t border-white/10 pt-6">
       <input type="hidden" name="page" value={page} />
       {state !== 'sent' && (
         <>

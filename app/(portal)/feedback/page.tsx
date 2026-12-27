@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: 'Feedback · Ringo Security', descrip
 
 export default function Feedback() {
   return (
-    <Container size="content" className="py-12 md:py-16" render={<main />}>
+    <Container size="content" className="py-12 md:py-16" render={<main id="main" />}>
       <PageIntro title="Feedback">Tell us what to build or fix, and vote on what others asked for. No account needed.</PageIntro>
       <FeedbackBoard />
       <p className="mt-12 text-sm text-muted-foreground">Voting sets one cookie, so each browser counts once.</p>

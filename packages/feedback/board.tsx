@@ -126,7 +126,7 @@ function PostForm() {
   }
 
   return (
-    <form ref={form} onSubmit={submit} aria-labelledby="new-post" className="h-fit rounded-xl border border-white/10 bg-card p-5">
+    <form ref={form} method="post" action="/api/feedback" onSubmit={submit} aria-labelledby="new-post" className="h-fit rounded-xl border border-white/10 bg-card p-5">
       <h2 id="new-post" className="font-heading text-xl font-semibold">Send feedback</h2>
       <p className="mt-1 text-sm text-muted-foreground">We read each post before it appears here. Leave out private code and secrets.</p>
       <label className="mt-5 block text-sm font-medium">
