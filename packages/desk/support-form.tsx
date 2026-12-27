@@ -32,7 +32,7 @@ export function SupportForm() {
   }
 
   return (
-    <form onSubmit={submit} aria-label="Contact support" className="ph-no-capture mt-10 max-w-xl rounded-xl border border-white/10 bg-card p-5">
+    <form method="post" action="/api/support" onSubmit={submit} aria-label="Contact support" className="ph-no-capture mt-10 max-w-xl rounded-xl border border-white/10 bg-card p-5">
       <label className="block text-sm font-medium">
         Your email
         <input name="email" type="email" required maxLength={254} autoComplete="email" className={`${field} h-11`} />
