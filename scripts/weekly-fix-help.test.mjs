@@ -50,3 +50,21 @@ test("the README it ships with pins a real commit", { skip: !process.env.SCAN_RE
 test("it asks for no dry-run box: the written file has none", () => {
   assert.doesNotMatch(text, /ticked/);
 });
+
+test("it does not say the copied file opens real pull requests at once", () => {
+  assert.doesNotMatch(text, /from the start/);
+});
+
+test("before the steps, it says what a repo needs", () => {
+  const before = text.slice(0, text.indexOf("npm install -g github:ringosec/scan"));
+  assert.match(before, /Before you start/);
+  assert.match(before, /npm test\b.*test-command/);
+  assert.match(before, /Node 20\.19 or later/);
+  assert.match(before, /github\.com/);
+  assert.match(before, /organization owner.*ringosec\/\*, actions\/\*/);
+});
+
+test("the install article says it leaves dependencies out, and links to the weekly fix", () => {
+  const install = readFileSync(new URL("../out/help/install.html", import.meta.url), "utf8").match(/<article\b[\s\S]*?<\/article>/)?.[0] ?? "";
+  assert.match(install, /does not check your dependencies[\s\S]*<a [^>]*href="\/help\/weekly-fix"/);
+});
