@@ -17,7 +17,7 @@ export const articles: Article[] = [
       <pre><code>{`- uses: actions/checkout@v4
 - uses: ringosec/scan@v1`}</code></pre>
       <p>It runs security lint rules on the JavaScript and TypeScript files tracked by git, and shows findings as warning annotations with the file, line and rule.</p>
-      <p>It skips <code>node_modules</code>, build output, fixtures, type declarations and minified files.</p>
+      <p>It skips <code>node_modules</code>, <code>dist</code>, <code>.next</code>, fixtures, type declarations and minified files.</p>
     </>,
   },
   {

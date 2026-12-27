@@ -1,5 +1,5 @@
 # Security headers for every page, served by Workers static assets.
-# Allowed outside hosts: PostHog (analytics, replay, surveys) and Cloudflare Turnstile (checkout). Add a host here when adding a tool.
+# Allowed outside hosts: PostHog (analytics) and Cloudflare Turnstile (checkout). Add a host here when adding a tool.
 /*
   Strict-Transport-Security: max-age=31536000; includeSubDomains
   X-Content-Type-Options: nosniff
