@@ -83,6 +83,28 @@ steps:
     </>,
   },
   {
+    slug: 'claude-code-plugin', category: 'Get started', title: 'Check packages in Claude Code',
+    summary: 'A free plugin that looks up npm packages before your agent installs them.',
+    keywords: 'plugin claude code agent hook malware blocked install npm pnpm yarn bun remove uninstall disable',
+    body: <>
+      <p>When Claude Code is about to run an install command, the plugin looks the packages up first. It is free. It needs <code>node</code> 18 or newer.</p>
+      <h2>Install it</h2>
+      <pre><code>claude plugin marketplace add ringosec/scan{'\n'}claude plugin install ringosec@ringosec</code></pre>
+      <h2>What you see</h2>
+      <ul>
+        <li><strong>Blocked:</strong> a version with a malware report. The install does not run, and the message names the package and the report.</li>
+        <li><strong>Warning:</strong> another known advisory, an install script, a version published less than 72 hours ago, or a name that is not on the public npm registry. The install can still run.</li>
+      </ul>
+      <p>The plugin never approves a command for you. If a lookup fails or takes too long, the command still runs and you get a &quot;not checked&quot; warning. If you believe a block is wrong, run the install yourself.</p>
+      <h2>What it sends</h2>
+      <p>The names and versions of the packages being installed go to <code>api.osv.dev</code> and <code>registry.npmjs.org</code>. Nothing is sent to Ringo Security.</p>
+      <h2>What it does not catch</h2>
+      <p>It is a seat belt for ordinary installs, not a sandbox. Installs inside scripts are one example of what it misses. Read <a href="https://github.com/ringosec/scan/blob/main/plugin/README.md#what-it-does-not-catch">the full list</a>.</p>
+      <h2>Remove it</h2>
+      <pre><code>claude plugin uninstall ringosec@ringosec</code></pre>
+    </>,
+  },
+  {
     slug: 'privacy', category: 'Security and privacy', title: 'What Ringo sends',
     summary: 'Package names and versions, never your source code.',
     keywords: 'data upload leaves runner private repo network telemetry osv npm registry plugin terminal',
