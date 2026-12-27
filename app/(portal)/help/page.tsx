@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: 'Help · Ringo Security', description
 
 export default function Help() {
   return (
-    <Container size="content" className="py-12 md:py-16" render={<main />}>
+    <Container size="content" className="py-12 md:py-16" render={<main id="main" />}>
       <PageIntro title="What do you need help with?">Short answers about the scan, your data and pricing.</PageIntro>
       <HelpSearch categories={categories} articles={articles.map(({ body: _, ...entry }) => entry)} />
     </Container>

@@ -21,7 +21,7 @@ export default async function HelpArticle(props: Props) {
   const article = await find(props);
   return (
     <Container size="content" className="grid gap-10 py-12 md:grid-cols-[14rem_minmax(0,1fr)] md:py-16">
-      <main className="min-w-0 md:order-2">
+      <main id="main" className="min-w-0 md:order-2">
         <p className="mb-4 text-sm text-muted-foreground"><a href="/help" className="hover:text-foreground">Help</a> / {article.category}</p>
         <Prose>
           <h1>{article.title}</h1>

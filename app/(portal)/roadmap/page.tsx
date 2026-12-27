@@ -16,7 +16,7 @@ const columns = [
 
 export default function Roadmap() {
   return (
-    <Container size="content" className="py-12 md:py-16" render={<main />}>
+    <Container size="content" className="py-12 md:py-16" render={<main id="main" />}>
       <PageIntro title="Roadmap">What we are building, in order. Want something sooner, or something else? <a href="/feedback" className="text-brand-text underline">Tell us</a>.</PageIntro>
       <div className="mt-10 grid items-start gap-6 md:grid-cols-2">
         {columns.map((c) => (

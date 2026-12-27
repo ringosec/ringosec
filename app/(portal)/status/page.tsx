@@ -30,13 +30,14 @@ export default function StatusPage() {
   }, []);
 
   if (failed) return (
-    <Container size="content" className="py-12 md:py-16" render={<main />}>
+    <Container size="content" className="py-12 md:py-16" render={<main id="main" />}>
       <PageIntro title="Status"><span role="status">Could not load the status data. Try again in a minute.</span></PageIntro>
     </Container>
   );
-  if (!data) return <StatusTemplate.Skeleton />;
+  if (!data) return <main id="main"><StatusTemplate.Skeleton /></main>;
   return (
     <StatusTemplate
+      id="main"
       description="Whether the site and the Action are working, and past incidents."
       components={Object.entries(data.components).map(([id, c]) => ({ id, name: NAMES[id] ?? id, operational: c.ok, since: c.since }))}
       incidents={data.incidents.map((i) => ({

@@ -32,7 +32,7 @@ const day = (iso: string) => new Date(iso).toLocaleDateString('en-GB', { day: 'n
 
 export default function Changelog() {
   return (
-    <Container size="content" className="py-12 md:py-16" render={<main />}>
+    <Container size="content" className="py-12 md:py-16" render={<main id="main" />}>
       <PageIntro title="Changelog">What shipped, by release. Follow along <a href={`${RELEASES}.atom`} className="text-brand-text underline">by RSS</a> or <a href={RELEASES} className="text-brand-text underline">on GitHub</a>.</PageIntro>
       <ol className="mt-10 divide-y divide-white/10 border-t border-white/10">
         {entries.map((e) => (

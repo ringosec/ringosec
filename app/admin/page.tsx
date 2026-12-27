@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: 'Admin · Ringo Security', robots: { 
 
 export default function Admin() {
   return (
-    <Container size="content" className="py-12 md:py-16" render={<main />}>
+    <Container size="content" className="py-12 md:py-16" render={<main id="main" />}>
       <PageIntro title="Desk">Feedback, support, surveys and incidents. Private.</PageIntro>
       <Console />
     </Container>
