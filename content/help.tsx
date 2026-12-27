@@ -71,6 +71,25 @@ steps:
       <p>To copy the file by hand instead, take it from <a href="https://github.com/ringosec/scan">the ringosec/scan repository</a>. That copy opens real pull requests from the start.</p>
       <p>It needs a <code>package-lock.json</code> with lockfileVersion 2 or 3. It makes no major upgrades, and takes at most 5 packages at a time. CI on the pull request waits until someone clicks <strong>Approve workflows to run</strong>.</p>
       <p>No pull request is opened for private packages that need a token, or for a project with a git or file dependency. In a public repository, GitHub turns off scheduled workflows after 60 days without activity; you can turn this one on again on the <strong>Actions</strong> tab.</p>
+      <p>To stop it, see <a href="/help/turn-off-weekly-fix">Pause or turn off the weekly fix</a>.</p>
+    </>,
+  },
+  {
+    slug: 'turn-off-weekly-fix', category: 'Get started', title: 'Pause or turn off the weekly fix',
+    summary: 'Stop it for a while, or remove it.',
+    keywords: 'pause disable remove uninstall stop cancel closed pull request offered again',
+    body: <>
+      <h2>Pause it</h2>
+      <p>On the <strong>Actions</strong> tab, choose <strong>ringosec fix</strong>, then <strong>…</strong> and <strong>Disable workflow</strong>.</p>
+      <h2>Turn it off</h2>
+      <ol>
+        <li>Delete <code>.github/workflows/ringosec-fix.yml</code> and commit.</li>
+        <li>Close the open pull request and delete its branch, <code>ringosec/fix</code>. For a subfolder, the name may end in <code>-dir-…</code>.</li>
+        <li>If nothing else needs it, turn <strong>Allow GitHub Actions to create and approve pull requests</strong> back off in <strong>Settings &gt; Actions &gt; General &gt; Workflow permissions</strong>.</li>
+      </ol>
+      <p>The weekly fix sends us nothing, so there is nothing to delete on our side.</p>
+      <h2>Get a closed upgrade offered again</h2>
+      <p>If you close its pull request without merging, those versions are not offered again. To get one again, edit that pull request&apos;s description and delete the package from its last line.</p>
     </>,
   },
   {
