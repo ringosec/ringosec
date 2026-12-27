@@ -9,6 +9,7 @@ test("the changelog does not deny the weekly fix's first pull request", () => {
   assert.doesNotMatch(html, /has not opened a real pull request/);
 });
 
-test("it claims one real pull request, on our own repo, and no more", () => {
-  assert.match(html, /It has opened one real pull request, on one of our own repos\./);
+test("it claims real pull requests, only on our own repos, and no more", () => {
+  assert.match(html, /It has opened real pull requests, and they were merged\. So far only on our own repos\./);
+  assert.doesNotMatch(html, /one real pull request/);
 });
