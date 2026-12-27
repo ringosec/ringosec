@@ -51,9 +51,10 @@ steps:
     id: scan
   - uses: github/codeql-action/upload-sarif@v4
     if: \${{ !cancelled() && steps.scan.outputs.sarif }}
+    continue-on-error: true # without code scanning the upload fails, the job must not
     with:
       sarif_file: \${{ steps.scan.outputs.sarif }}`}</code></pre>
-      <p>The upload needs the <code>security-events: write</code> permission, and <code>actions: read</code> on private repositories. This step is optional: without it, findings still show as annotations.</p>
+      <p>The upload needs the <code>security-events: write</code> permission, and <code>actions: read</code> on private repositories. Private repositories also need GitHub Code Security turned on; without it, GitHub refuses the upload. This step is optional: without it, findings still show as annotations.</p>
     </>,
   },
   {

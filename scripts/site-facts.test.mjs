@@ -74,3 +74,12 @@ test("the status page, its answer and the probes leave the billing parts out", a
   }
   assert.deepEqual(paths, ["/"]);
 });
+
+test("the status page does not claim to check the Action, which the Worker does not probe", () => {
+  assert.doesNotMatch(read("worker.mjs"), /['"]scan['"]/, "the Worker probes the Action now: name it on the page again");
+  for (const f of ["page.tsx", "layout.tsx"]) assert.doesNotMatch(read(`app/(portal)/status/${f}`), /\bthe Action\b|GitHub Action/, f);
+});
+
+test("a click on a copy button is counted", () => {
+  assert.match(read("out/index.html"), /<button[^>]*data-event="command_copied"[^>]*aria-label="Copy /);
+});

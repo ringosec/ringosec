@@ -9,7 +9,7 @@ const POSTHOG_KEY = process.env.NEXT_PUBLIC_POSTHOG_KEY ?? '';
 const scriptValue = (v: string) =>
   JSON.stringify(v).replace(/[<>\u2028\u2029]/g, (c) => '\\u' + c.charCodeAt(0).toString(16).padStart(4, '0'));
 
-// Funnel: subscribe_clicked -> checkout_completed (Stripe's success_url adds ?subscribed=<org>), plus install_clicked.
+// Funnel: subscribe_clicked -> checkout_completed (Stripe's success_url adds ?subscribed=<org>), plus install_clicked and command_copied.
 // sendBeacon: both clicks leave the page, so the event must survive the unload.
 // The private /admin page sends nothing: no init there.
 // ponytail: no identify; the site has no sign-in. The org is a group once checkout completes.
