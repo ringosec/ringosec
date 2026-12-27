@@ -28,7 +28,7 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - uses: ringosec/scan@v1`}</code></pre>
-      <p>Or let a command write the file: <code>npm install -g github:ringosec/scan</code>, then <code>ringosec init</code> in your repository. It needs Node 20.19 or later.</p>
+      <p>Or let a command write the file: <code>npm install -g --allow-git=all github:ringosec/scan</code>, then <code>ringosec init</code> in your repository. It needs Node 20.19 or later. npm 12 refuses to install from GitHub without <code>--allow-git=all</code>.</p>
       <p>It runs security lint rules on the JavaScript and TypeScript files tracked by git, and shows findings as warning annotations with the file, line and rule.</p>
       <p>It skips <code>node_modules</code>, <code>dist</code>, <code>.next</code>, fixtures, type declarations and minified files.</p>
       <p>It does not check your dependencies. For those, <a href="/help/weekly-fix">set up the weekly fix PR</a>.</p>
@@ -93,7 +93,7 @@ jobs:
         <li>If your organization limits which actions may run, an organization owner has to allow <code>ringosec/*, actions/*</code> first, under <strong>Settings &gt; Actions &gt; General &gt; Policies</strong>.</li>
       </ul>
       <ol>
-        <li>Install the command with <code>npm install -g github:ringosec/scan</code>, then run <code>ringosec init --fix</code> in your repository. It writes <code>.github/workflows/ringosec-fix.yml</code>. Read it, then commit it to your default branch.</li>
+        <li>Install the command with <code>npm install -g --allow-git=all github:ringosec/scan</code> (npm 12 and later need the flag), then run <code>ringosec init --fix</code> in your repository. It writes <code>.github/workflows/ringosec-fix.yml</code>. Read it, then commit it to your default branch.</li>
         <li>In your repository, open <strong>Settings &gt; Actions &gt; General &gt; Workflow permissions</strong> and turn on <strong>Allow GitHub Actions to create and approve pull requests</strong>. An organization can lock this setting; then an organization owner has to turn it on.</li>
         <li>Start it by hand: on the <strong>Actions</strong> tab, choose <strong>ringosec fix</strong>, then <strong>Run workflow</strong>. The file starts as a dry run: it shows the pull request text and opens nothing.</li>
         <li>To get real pull requests, change <code>dry-run: true</code> to <code>dry-run: false</code> in that file and commit it.</li>

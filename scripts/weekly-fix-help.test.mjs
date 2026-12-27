@@ -27,7 +27,7 @@ test("it says GitHub turns the schedule off after 60 days without activity", () 
 const text = article.replace(/<!--[\s\S]*?-->/g, "").replace(/<[^>]+>/g, "").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/\s+/g, " ");
 
 test("it gives both setup commands, in order, then the commit", () => {
-  const at = ["npm install -g github:ringosec/scan", "ringosec init --fix", "commit it to your default branch"].map((s) => text.indexOf(s));
+  const at = ["npm install -g --allow-git=all github:ringosec/scan", "ringosec init --fix", "commit it to your default branch"].map((s) => text.indexOf(s));
   assert.ok(at[0] >= 0 && at[0] < at[1] && at[1] < at[2], String(at));
 });
 
@@ -56,7 +56,7 @@ test("it does not say the copied file opens real pull requests at once", () => {
 });
 
 test("before the steps, it says what a repo needs", () => {
-  const before = text.slice(0, text.indexOf("npm install -g github:ringosec/scan"));
+  const before = text.slice(0, text.indexOf("npm install -g --allow-git=all github:ringosec/scan"));
   assert.match(before, /Before you start/);
   assert.match(before, /npm test\b.*test-command/);
   assert.match(before, /Node 20\.19 or later/);

@@ -41,5 +41,5 @@ test("no help snippet uses an older checkout than the home page", () => {
 });
 
 test("the install article names the command that writes the file", () => {
-  assert.match(article("install"), /npm install -g github:ringosec\/scan[\s\S]*ringosec init</);
+  assert.match(article("install"), /npm install -g --allow-git=all github:ringosec\/scan[\s\S]*ringosec init</);
 });
