@@ -69,7 +69,8 @@ steps:
         <li>To get real pull requests, change <code>dry-run: true</code> to <code>dry-run: false</code> in that file and commit it.</li>
       </ol>
       <p>To copy the file by hand instead, take it from <a href="https://github.com/ringosec/scan">the ringosec/scan repository</a>. That copy opens real pull requests from the start.</p>
-      <p>It needs a <code>package-lock.json</code> with lockfileVersion 2 or 3. It makes no major upgrades, and takes at most 5 packages at a time. CI on the pull request waits until someone clicks <strong>Approve workflows to run</strong>.</p>
+      <p>It needs a <code>package-lock.json</code> with lockfileVersion 2 or 3. It makes no major upgrades, and takes only versions at least 7 days old. CI on the pull request waits until someone clicks <strong>Approve workflows to run</strong>.</p>
+      <p>An upgrade whose tests failed is not tried again until the package or your code changes. Critical ones and malware always are, and so is everything when you start the workflow by hand. This needs the <code>actions: read</code> permission. An older workflow file may not have it: it still works without it, but every upgrade is tried each week.</p>
       <p>No pull request is opened for private packages that need a token, or for a project with a git or file dependency. In a public repository, GitHub turns off scheduled workflows after 60 days without activity; you can turn this one on again on the <strong>Actions</strong> tab.</p>
       <p>To stop it, see <a href="/help/turn-off-weekly-fix">Pause or turn off the weekly fix</a>.</p>
     </>,
