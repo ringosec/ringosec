@@ -8,8 +8,11 @@ Each service is bound only once it has a first consumer. `npm run check:cloudfla
 | Cron Trigger | bound | Every 15 minutes, `probe()` in worker.mjs checks site, entitlement and checkout |
 | D1 `ringosec` | bound | `components` and `incidents` for `/api/status` (migrations/) |
 | KV `ringosec-entitlement-cache` | bound | Entitlement answers for 5 minutes |
-| Turnstile | code ready | Checkout, once `TURNSTILE_SECRET` and `NEXT_PUBLIC_TURNSTILE_SITE_KEY` are set |
+| Turnstile | off | The Worker checks it on Checkout, feedback, support and survey. No page renders the widget yet |
 | Web Analytics | dashboard toggle | Cookieless page views, beside PostHog |
+
+Do not set `TURNSTILE_SECRET` in production until all four forms render the widget. With the secret set and no
+widget, every one of them is refused.
 
 ## Not bound yet: first consumer for each
 

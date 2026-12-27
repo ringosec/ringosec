@@ -45,6 +45,10 @@ assert.deepEqual(await (await call('DELETE', '/1/vote', { cookie })).json(), { v
 for (const bad of [{ kind: 'x' }, { title: 'abc' }, { title: 'a'.repeat(121) }, { body: 'short' }, { body: 'a'.repeat(2001) }]) {
   assert.equal((await call('POST', '', { form: { ...good, ...bad } })).status, 400, JSON.stringify(bad).slice(0, 40));
 }
+// A browser sends each line break as CRLF; the box counts it as one character.
+const lines = (n) => ({ ...good, body: `${'a\n'.repeat(40)}${'b'.repeat(n - 80)}`.replaceAll('\n', '\r\n') });
+assert.equal((await call('POST', '', { form: lines(1999) })).status, 201, '1,999 characters over 40 lines');
+assert.equal((await call('POST', '', { form: lines(2001) })).status, 400, '2,001 characters over 40 lines');
 assert.equal((await call('POST', '', { form: good, length: 40_000 })).status, 413);
 assert.equal((await call('POST', '', { form: good, from: 'https://evil.example' })).status, 403, 'cross-site post');
 assert.equal((await call('PUT', '/1/vote', { from: 'https://evil.example' })).status, 403, 'cross-site vote');

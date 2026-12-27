@@ -66,10 +66,7 @@ export default function Page() {
               headline={<>One dependency fix PR a week, <span className="text-brand-text">only if your tests pass</span>.</>}
               body="It groups upgrades for packages with known advisories into one pull request, after your own tests ran on it. A second check scans your JavaScript and TypeScript for injection, eval and unsafe MCP tool handlers, and marks the line in the pull request."
               actions={
-                <>
-                  <a href="/help/weekly-fix" data-event="install_clicked" className={btnPrimary}>Set up the weekly fix <ArrowRight className="size-4" aria-hidden /></a>
-                  <CopyCommand command={USES} />
-                </>
+                <a href="/help/weekly-fix" data-event="install_clicked" className={btnPrimary}>Set up the weekly fix <ArrowRight className="size-4" aria-hidden /></a>
               }
               media={
                 // The words of a real PR: title and test run from src/fix/body.mjs in ringosec/scan.
@@ -156,9 +153,12 @@ export default function Page() {
           variant="card"
           tone="neutral"
           className="pt-0"
-          title={<span className="flex flex-col items-center gap-6"><MarkDark size={56} />Add two lines to your workflow.</span>}
-          actions={<><CopyCommand command={USES} /><a href={SCAN_URL} data-event="install_clicked" className={btnPrimary}>Get started <ArrowRight className="size-4" aria-hidden /></a></>}
-        />
+          title={<span className="flex flex-col items-center gap-6"><MarkDark size={56} />One dependency fix PR a week.</span>}
+          actions={<a href="/help/weekly-fix" data-event="install_clicked" className={btnPrimary}>Set up the weekly fix <ArrowRight className="size-4" aria-hidden /></a>}
+        >
+          <p className="text-sm text-muted-foreground">Only want the code scan? Add two lines to your workflow.</p>
+          <CopyCommand command={USES} />
+        </CTASection>
       }
       footer={{
         brand: <span className="flex items-center gap-2 font-bold tracking-tight"><MarkDark size={20} /> ringosec</span>,

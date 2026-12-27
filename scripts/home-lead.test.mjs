@@ -21,3 +21,11 @@ test("the hero still names the scan, after the weekly fix PR", () => {
   assert.ok(text.indexOf("ringosec/scan@v1") > text.indexOf("fix PR a week"), text);
   assert.match(text, /injection, eval and unsafe MCP tool handlers/);
 });
+
+test("the scan's lines are copied only where the page says they are the code scan", () => {
+  assert.doesNotMatch(hero, /aria-label="Copy /);
+  const card = html.match(/<section[^>]*data-slot="cta-section"[\s\S]*?<\/section>/)?.[0] ?? "";
+  assert.equal(card.match(/<a\b[^>]*\bhref="([^"]*)"/)?.[1], "/help/weekly-fix");
+  assert.match(card, /Only want the code scan\?[\s\S]*aria-label="Copy - uses:/);
+  assert.equal(html.split('aria-label="Copy - uses:').length, 2);
+});

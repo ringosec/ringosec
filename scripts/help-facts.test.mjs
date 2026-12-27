@@ -14,6 +14,7 @@ test("the code scanning snippet has actions: read and upload-sarif@v4", () => {
   const snippet = article("code-scanning").match(/<pre><code>\{`([\s\S]*?)`\}/)?.[1] ?? "";
   assert.match(snippet, /^ +actions: read\b/m);
   assert.match(snippet, /github\/codeql-action\/upload-sarif@v4$/m);
+  assert.match(snippet, /^ +continue-on-error: true\b/m, "a private repository without code scanning must not get a failing job");
 });
 
 test("if the site loads PostHog, the privacy article names it", () => {

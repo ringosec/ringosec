@@ -8,6 +8,7 @@ export function CopyCommand({ command }: { command: string }) {
   return (
     <button
       type="button"
+      data-event="command_copied"
       onClick={async () => { if (await copyText(command)) { setCopied(true); setTimeout(() => setCopied(false), 1500); } }}
       className="group inline-flex min-h-11 items-center gap-3 rounded-lg border border-white/15 bg-white/[0.04] px-4 py-2 font-mono text-sm text-foreground transition-colors hover:border-white/30 hover:bg-white/[0.07] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-text"
       aria-label={`Copy ${command}`}
