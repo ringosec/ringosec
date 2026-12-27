@@ -68,3 +68,17 @@ test("the install article says it leaves dependencies out, and links to the week
   const install = readFileSync(new URL("../out/help/install.html", import.meta.url), "utf8").match(/<article\b[\s\S]*?<\/article>/)?.[0] ?? "";
   assert.match(install, /does not check your dependencies[\s\S]*<a [^>]*href="\/help\/weekly-fix"/);
 });
+
+test("it says which Node version the tests run on", () => {
+  assert.match(text, /Node version in \.nvmrc\b.*newest LTS/);
+});
+
+test("it says an organization can lock the pull request setting, and who unlocks it", () => {
+  const at = text.indexOf("Allow GitHub Actions to create and approve pull requests");
+  assert.ok(at >= 0);
+  assert.match(text.slice(at, at + 250), /organization.*lock.*organization owner/);
+});
+
+test("it says to join several test commands with && and to use no pipe", () => {
+  assert.match(text.replace(/&amp;/g, "&"), /test-command.*join them with && .*no pipe/);
+});

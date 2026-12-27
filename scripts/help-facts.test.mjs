@@ -26,3 +26,20 @@ test("the install article names the build folders the scan really skips", () => 
   assert.doesNotMatch(all, /build output/);
   assert.match(all, /It skips <code>node_modules<\/code>, <code>dist<\/code>, <code>\.next<\/code>/);
 });
+
+for (const slug of ["install", "code-scanning"]) {
+  test(`the ${slug} snippet is a complete workflow that can be pasted as it is`, () => {
+    const snippet = article(slug).match(/<pre><code>\{`([\s\S]*?)`\}/)?.[1] ?? "";
+    // The steps have to sit inside the job, not next to it.
+    assert.match(snippet, /^on:\n[\s\S]*^jobs:\n {2}scan:\n {4}runs-on: ubuntu-latest\n(?: {4,}.*\n)*? {4}steps:\n {6}- uses: actions\/checkout@v5\n {6}- uses: ringosec\/scan@v1$/m);
+    assert.doesNotMatch(snippet, /^(steps| {2}- uses):?/m);
+  });
+}
+
+test("no help snippet uses an older checkout than the home page", () => {
+  assert.doesNotMatch(read("content/help.tsx"), /checkout@v[1-4]\b/);
+});
+
+test("the install article names the command that writes the file", () => {
+  assert.match(article("install"), /npm install -g github:ringosec\/scan[\s\S]*ringosec init</);
+});

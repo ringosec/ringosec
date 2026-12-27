@@ -11,11 +11,24 @@ export const categories = [
 export const articles: Article[] = [
   {
     slug: 'install', category: 'Get started', title: 'Install the Action',
-    summary: 'Two lines in a GitHub workflow.',
+    summary: 'One workflow file.',
     keywords: 'setup workflow yaml checkout annotations javascript typescript node_modules skip ignore',
     body: <>
-      <pre><code>{`- uses: actions/checkout@v4
-- uses: ringosec/scan@v1`}</code></pre>
+      <p>Save this as <code>.github/workflows/ringosec.yml</code>:</p>
+      <pre><code>{`name: ringosec
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: ringosec/scan@v1`}</code></pre>
+      <p>Or let a command write the file: <code>npm install -g github:ringosec/scan</code>, then <code>ringosec init</code> in your repository. It needs Node 20.19 or later.</p>
       <p>It runs security lint rules on the JavaScript and TypeScript files tracked by git, and shows findings as warning annotations with the file, line and rule.</p>
       <p>It skips <code>node_modules</code>, <code>dist</code>, <code>.next</code>, fixtures, type declarations and minified files.</p>
       <p>It does not check your dependencies. For those, <a href="/help/weekly-fix">set up the weekly fix PR</a>.</p>
@@ -41,20 +54,27 @@ export const articles: Article[] = [
     summary: 'Upload the SARIF report the scan writes.',
     keywords: 'sarif codeql upload security tab permission security-events',
     body: <>
-      <pre><code>{`permissions:
+      <pre><code>{`name: ringosec
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
   contents: read
   security-events: write
   actions: read # needed on private repositories
-
-steps:
-  - uses: actions/checkout@v4
-  - uses: ringosec/scan@v1
-    id: scan
-  - uses: github/codeql-action/upload-sarif@v4
-    if: \${{ !cancelled() && steps.scan.outputs.sarif }}
-    continue-on-error: true # without code scanning the upload fails, the job must not
-    with:
-      sarif_file: \${{ steps.scan.outputs.sarif }}`}</code></pre>
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: ringosec/scan@v1
+        id: scan
+      - uses: github/codeql-action/upload-sarif@v4
+        if: \${{ !cancelled() && steps.scan.outputs.sarif }}
+        continue-on-error: true # without code scanning the upload fails, the job must not
+        with:
+          sarif_file: \${{ steps.scan.outputs.sarif }}`}</code></pre>
       <p>The upload needs the <code>security-events: write</code> permission, and <code>actions: read</code> on private repositories. Private repositories also need GitHub Code Security turned on; without it, GitHub refuses the upload. This step is optional: without it, findings still show as annotations.</p>
     </>,
   },
@@ -66,14 +86,15 @@ steps:
       <p>Once a week it upgrades npm packages that have known advisories, runs your tests, and opens one pull request only if they pass.</p>
       <p>Before you start:</p>
       <ul>
-        <li>Your tests run with <code>npm test</code>. To run something else, add <code>test-command:</code> under <code>with:</code> in the workflow file. They get no secrets.</li>
+        <li>Your tests run with <code>npm test</code>. To run something else, add <code>test-command:</code> under <code>with:</code> in the workflow file. For several commands, join them with <code>&amp;&amp;</code> and use no pipe, or a failing test can be missed. They get no secrets.</li>
+        <li>Your tests run on the Node version in <code>.nvmrc</code>, or on the newest LTS version if there is no such file.</li>
         <li>The command in step 1 needs Node 20.19 or later.</li>
         <li>Your repository must be on github.com. GitHub Enterprise Server is not supported.</li>
         <li>If your organization limits which actions may run, an organization owner has to allow <code>ringosec/*, actions/*</code> first, under <strong>Settings &gt; Actions &gt; General &gt; Policies</strong>.</li>
       </ul>
       <ol>
         <li>Install the command with <code>npm install -g github:ringosec/scan</code>, then run <code>ringosec init --fix</code> in your repository. It writes <code>.github/workflows/ringosec-fix.yml</code>. Read it, then commit it to your default branch.</li>
-        <li>In your repository, open <strong>Settings &gt; Actions &gt; General &gt; Workflow permissions</strong> and turn on <strong>Allow GitHub Actions to create and approve pull requests</strong>.</li>
+        <li>In your repository, open <strong>Settings &gt; Actions &gt; General &gt; Workflow permissions</strong> and turn on <strong>Allow GitHub Actions to create and approve pull requests</strong>. An organization can lock this setting; then an organization owner has to turn it on.</li>
         <li>Start it by hand: on the <strong>Actions</strong> tab, choose <strong>ringosec fix</strong>, then <strong>Run workflow</strong>. The file starts as a dry run: it shows the pull request text and opens nothing.</li>
         <li>To get real pull requests, change <code>dry-run: true</code> to <code>dry-run: false</code> in that file and commit it.</li>
       </ol>
