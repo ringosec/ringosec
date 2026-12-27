@@ -83,3 +83,11 @@ test("the status page does not claim to check the Action, which the Worker does 
 test("a click on a copy button is counted", () => {
   assert.match(read("out/index.html"), /<button[^>]*data-event="command_copied"[^>]*aria-label="Copy /);
 });
+
+test("a copy that fails is said on screen, with text that can be selected", () => {
+  // Text inside a button cannot be selected in every browser, so the message sits after it.
+  assert.match(read("out/index.html"), /aria-label="Copy [^>]*>(?:(?!<\/button>)[^])*<\/button><span[^>]*aria-live="polite"/);
+  const source = read("components/copy-command.tsx");
+  assert.match(source, /Could not copy\. Select the text instead:/);
+  assert.match(source, /<code className="[^"]*select-all[^"]*">\{command\}<\/code>/);
+});
