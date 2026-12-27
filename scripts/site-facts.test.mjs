@@ -94,3 +94,11 @@ test("a form sent before the script loads is posted to its handler, not put in t
     assert.ok(forms.every((f) => /method="post"/i.test(f)), `${page} has a form that would use the address`);
   }
 });
+
+test("a copy that fails is said on screen, with text that can be selected", () => {
+  // Text inside a button cannot be selected in every browser, so the message sits after it.
+  assert.match(read("out/index.html"), /aria-label="Copy [^>]*>(?:(?!<\/button>)[^])*<\/button><span[^>]*aria-live="polite"/);
+  const source = read("components/copy-command.tsx");
+  assert.match(source, /Could not copy\. Select the text instead:/);
+  assert.match(source, /<code className="[^"]*select-all[^"]*">\{command\}<\/code>/);
+});
