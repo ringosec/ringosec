@@ -99,8 +99,29 @@ jobs:
         <li>To get real pull requests, change <code>dry-run: true</code> to <code>dry-run: false</code> in that file and commit it.</li>
       </ol>
       <p>To copy the file by hand instead, take it from <a href="https://github.com/ringosec/scan">the ringosec/scan repository</a>.</p>
-      <p>It needs a <code>package-lock.json</code> with lockfileVersion 2 or 3. It makes no major upgrades, and takes at most 5 packages at a time. CI on the pull request waits until someone clicks <strong>Approve workflows to run</strong>.</p>
+      <p>It needs a <code>package-lock.json</code> with lockfileVersion 2 or 3. It takes only versions at least 7 days old. CI on the pull request waits until someone clicks <strong>Approve workflows to run</strong>.</p>
+      <p>Major upgrades are off by default. To try them, add a second job to the workflow file: a copy of the first with another name and <code>major: true</code> under <code>with:</code>. Each week it tries one major upgrade of a package in your <code>package.json</code> that has an advisory, and opens it as a pull request of its own if your tests pass. Read the package&apos;s changelog before you merge: tests do not cover everything.</p>
+      <p>An upgrade whose tests failed is not tried again until the package or your code changes. Critical ones and malware always are, and so is everything when you start the workflow by hand. This needs the <code>actions: read</code> permission. An older workflow file may not have it: it still works without it, but every upgrade is tried each week.</p>
       <p>No pull request is opened for private packages that need a token, or for a project with a git or file dependency. In a public repository, GitHub turns off scheduled workflows after 60 days without activity; you can turn this one on again on the <strong>Actions</strong> tab.</p>
+      <p>To stop it, see <a href="/help/turn-off-weekly-fix">Pause or turn off the weekly fix</a>.</p>
+    </>,
+  },
+  {
+    slug: 'turn-off-weekly-fix', category: 'Get started', title: 'Pause or turn off the weekly fix',
+    summary: 'Stop it for a while, or remove it.',
+    keywords: 'pause disable remove uninstall stop cancel closed pull request offered again',
+    body: <>
+      <h2>Pause it</h2>
+      <p>On the <strong>Actions</strong> tab, choose <strong>ringosec fix</strong>, then <strong>…</strong> and <strong>Disable workflow</strong>.</p>
+      <h2>Turn it off</h2>
+      <ol>
+        <li>Delete <code>.github/workflows/ringosec-fix.yml</code> and commit.</li>
+        <li>Close the open pull request and delete its branch, <code>ringosec/fix</code>. For a subfolder, the name may end in <code>-dir-…</code>.</li>
+        <li>If nothing else needs it, turn <strong>Allow GitHub Actions to create and approve pull requests</strong> back off in <strong>Settings &gt; Actions &gt; General &gt; Workflow permissions</strong>.</li>
+      </ol>
+      <p>The weekly fix sends us nothing, so there is nothing to delete on our side.</p>
+      <h2>Get a closed upgrade offered again</h2>
+      <p>If you close its pull request without merging, those versions are not offered again. To get one again, edit that pull request&apos;s description and delete the package from its last line.</p>
     </>,
   },
   {
@@ -123,6 +144,24 @@ jobs:
       <p>It is a seat belt for ordinary installs, not a sandbox. Installs inside scripts are one example of what it misses. Read <a href="https://github.com/ringosec/scan/blob/main/plugin/README.md#what-it-does-not-catch">the full list</a>.</p>
       <h2>Remove it</h2>
       <pre><code>claude plugin uninstall ringosec@ringosec</code></pre>
+    </>,
+  },
+  {
+    slug: 'commands', category: 'Get started', title: 'Check a branch or your history by hand',
+    summary: 'Two commands that answer in your terminal, with nothing to set up in the repository.',
+    keywords: 'command line terminal cli new packages branch age were we hit malware history lockfile',
+    body: <>
+      <p>Install the command once. It needs Node 20.19 or later:</p>
+      <pre><code>npm install -g --allow-git=all github:ringosec/scan</code></pre>
+      <p>Then run either one inside your git repository. They change no files.</p>
+      <h2>What does this branch add?</h2>
+      <pre><code>ringosec new --base origin/main</code></pre>
+      <p>It lists the packages your branch adds to the lockfile, how old each version is, and any known advisory. It prints nothing when there is nothing to list.</p>
+      <p>The names and versions of added and changed packages go to <code>api.osv.dev</code>. The names of the listed packages go to <code>registry.npmjs.org</code>.</p>
+      <h2>Did we ever install a malicious version?</h2>
+      <pre><code>ringosec were-we-hit</code></pre>
+      <p>It searches every lockfile version in the git history of every branch on your machine for known malware, also when it was removed since, and names the commits where it came in and went out. An install that bypassed the lockfile leaves no trace in git, so it is not found.</p>
+      <p>The package names and versions go to <code>api.osv.dev</code>. To look for one exact version, add <code>--package name@version</code>: that search sends nothing.</p>
     </>,
   },
   {

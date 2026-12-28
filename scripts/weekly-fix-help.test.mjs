@@ -1,6 +1,6 @@
 // The weekly fix article says what stops the workflow from showing or a PR from opening. Reads the built site: run `npm run build` first.
 import assert from "node:assert/strict";
-import { execFileSync } from "node:child_process";
+import { execFileSync, spawnSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 
@@ -81,4 +81,21 @@ test("it says an organization can lock the pull request setting, and who unlocks
 
 test("it says to join several test commands with && and to use no pipe", () => {
   assert.match(text.replace(/&amp;/g, "&"), /test-command.*join them with && .*no pipe/);
+});
+
+test("no page names a limit of 5 packages", () => {
+  const found = spawnSync("git", ["grep", "-nE", "(at most|up to) (5|five) (packages|upgrades)", "--", "content", "app"], { cwd: new URL("..", import.meta.url), encoding: "utf8" });
+  assert.equal(found.status, 1, found.stdout + found.stderr); // 1: nothing found
+});
+
+test("it says a failed upgrade is not tried again, and which permission that needs", () => {
+  assert.match(text, /only versions at least 7 days old/);
+  assert.match(text, /tests failed is not tried again until the package or your code changes/);
+  assert.match(text, /actions: read.*older workflow file.*still works without it/);
+});
+
+test("it says major upgrades are off by default, and how to turn them on", () => {
+  assert.doesNotMatch(text, /makes no major upgrades/);
+  assert.match(text, /Major upgrades are off by default/);
+  assert.match(text, /second job.*another name.*major: true.*with:/);
 });
