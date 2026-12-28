@@ -36,8 +36,8 @@ jobs:
   },
   {
     slug: 'inputs', category: 'Get started', title: 'Choose a folder or fail the build',
-    summary: 'The path and fail-on inputs.',
-    keywords: 'configuration options settings block pull request monorepo error exit',
+    summary: 'The path, fail-on and changed-only inputs.',
+    keywords: 'configuration options settings block pull request monorepo error exit faster changed files',
     body: <>
       <pre><code>{`- uses: ringosec/scan@v1
   with:
@@ -46,6 +46,7 @@ jobs:
       <ul>
         <li><code>path</code> (default <code>.</code>): folder to scan, relative to the repo root.</li>
         <li><code>fail-on</code> (default <code>none</code>): <code>finding</code> fails the step when there are findings.</li>
+        <li><code>changed-only</code> (default <code>false</code>): <code>true</code> scans only the files a pull request changes, which is faster. Set <code>fetch-depth: 2</code> on <code>actions/checkout</code>, so git can tell which files those are.</li>
       </ul>
     </>,
   },
@@ -148,16 +149,26 @@ jobs:
   },
   {
     slug: 'commands', category: 'Get started', title: 'Check a branch or your history by hand',
-    summary: 'Two commands that answer in your terminal, with nothing to set up in the repository.',
-    keywords: 'command line terminal cli new packages branch age were we hit malware history lockfile',
+    summary: 'Three commands that answer in your terminal, with nothing to set up in the repository.',
+    keywords: 'command line terminal cli new packages branch age done fix finished agent were we hit malware history lockfile',
     body: <>
       <p>Install the command once. It needs Node 20.19 or later:</p>
       <pre><code>npm install -g --allow-git=all github:ringosec/scan</code></pre>
-      <p>Then run either one inside your git repository. They change no files.</p>
+      <p>Then run any of them inside your git repository. They change no files themselves.</p>
       <h2>What does this branch add?</h2>
       <pre><code>ringosec new --base origin/main</code></pre>
       <p>It lists the packages your branch adds to the lockfile, how old each version is, and any known advisory. It prints nothing when there is nothing to list.</p>
       <p>The names and versions of added and changed packages go to <code>api.osv.dev</code>. The names of the listed packages go to <code>registry.npmjs.org</code>.</p>
+      <h2>Is this security fix finished?</h2>
+      <pre><code>ringosec done --base origin/main</code></pre>
+      <p>Run it in the top folder of the repository, yourself or from a coding agent. It scans the files you changed since your branch started, also before you commit, and then runs <code>npm test</code>. That runs your project&apos;s own code, as when you start the tests yourself. For another test command, add <code>--test &quot;your command&quot;</code>.</p>
+      <p>The first line is the answer:</p>
+      <ul>
+        <li><strong>Done:</strong> a finding is gone, nothing is new and the tests pass.</li>
+        <li><strong>Not done:</strong> it says what is still wrong, and the next step.</li>
+        <li><strong>Needs a person:</strong> the finding is gone, but in a way someone should look at, such as a rule that was turned off or a test that was changed.</li>
+        <li><strong>Not checked:</strong> a check could not run, so there is no answer.</li>
+      </ul>
       <h2>Did we ever install a malicious version?</h2>
       <pre><code>ringosec were-we-hit</code></pre>
       <p>It searches every lockfile version in the git history of every branch on your machine for known malware, also when it was removed since, and names the commits where it came in and went out. An install that bypassed the lockfile leaves no trace in git, so it is not found.</p>
